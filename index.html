@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NISSHO HISABGHOR</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; background: #121212; color: #fff; }
+    .box { background: #1e1e1e; padding: 16px; border-radius: 10px; max-width: 420px; margin: auto; }
+    input, button { width: 100%; padding: 12px; margin-top: 10px; border-radius: 6px; border: none; box-sizing: border-box; font-size: 15px; }
+    button { background: #4da3ff; color: #000; font-weight: bold; cursor: pointer; }
+    .logout-btn { background: #ff6b6b; color: #fff; margin-top: 16px; }
+    #msg { margin-top: 14px; padding: 10px; background: #2a2a2a; border-radius: 6px; color: #8be9fd; word-break: break-word; }
+    #appBox { display: none; }
+  </style>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <div class="box" id="authBox">
+    <h2>NISSHO HISABGHOR</h2>
+    <input type="email" id="email" placeholder="ইমেইল দিন" />
+    <input type="password" id="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" />
+    <button id="signupBtn">নতুন অ্যাকাউন্ট তৈরি করুন</button>
+    <button id="loginBtn">লগইন করুন</button>
+    <div id="msg">লোড হচ্ছে...</div>
+  </div>
+
+  <div class="box" id="appBox">
+    <h2>NISSHO HISABGHOR</h2>
+    <p id="userInfo">লগইন সম্পন্ন হয়েছে</p>
+    <p>এখন এখান থেকে হিসাব সেভ ও দেখা যাবে।</p>
+    <button class="logout-btn" id="logoutBtn">লগআউট করুন</button>
+  </div>
+
+  <script>
+    const msg = document.getElementById("msg");
+    const authBox = document.getElementById("authBox");
+    const appBox = document.getElementById("appBox");
+    const userInfo = document.getElementById("userInfo");
+
+    function showApp(user) {
+      authBox.style.display = "none";
+      appBox.style.display = "block";
+      userInfo.textContent = "স্বাগতম! লগইনকৃত অ্যাকাউন্ট: " + user.email;
+    }
+
+    function showAuth() {
+      appBox.style.display = "none";
+      authBox.style.display = "block";
+    }
+
+    if (typeof firebase === "undefined") {
+      msg.textContent = "Firebase SDK লোড হয়নি (নেটওয়ার্ক বা content:// ব্লক হতে পারে)।";
+    } else {
+      const firebaseConfig = {
+        apiKey: "AIzaSyDX0Dxi_4USEN3rzSw_2UVWnPrFpqRYb_g",
+        authDomain: "nissho-hisabghor.firebaseapp.com",
+        projectId: "nissho-hisabghor",
+        storageBucket: "nissho-hisabghor.firebasestorage.app",
+        messagingSenderId: "1090510298123",
+        appId: "1:1090510298123:web:dcbed04acfde8dd550fb0e",
+        measurementId: "G-9ZPL99FS85"
+      };
+
+      firebase.initializeApp(firebaseConfig);
+      const auth = firebase.auth();
+      const db = firebase.firestore();
+      msg.textContent = "Firebase প্রস্তুত। নতুন ইমেইল ও পাসওয়ার্ড দিয়ে চেষ্টা করুন।";
+
+      auth.onAuthStateChanged(function (user) {
+        if (user) showApp(user);
+        else showAuth();
+      });
+
+      function runWithTimeout(promise, actionText) {
+        let done = false;
+        const timer = setTimeout(function () {
+          if (!done) {
+            msg.textContent = actionText + "—সার্ভার থেকে ১০ সেকেন্ডে কোনো উত্তর আসেনি। content:// ফাইলের বদলে লোকাল সার্ভার/হোস্টিং বা নেটওয়ার্ক চেক করুন।";
+          }
+        }, 10000);
+
+        promise
+          .then(function (res) {
+            done = true;
+            clearTimeout(timer);
+            return res;
+          })
+          .catch(function (err) {
+            done = true;
+            clearTimeout(timer);
+            msg.textContent = "এরর: " + (err.code || "") + " — " + (err.message || err);
+          });
+      }
+
+      document.getElementById("signupBtn").onclick = function () {
+        const e = document.getElementById("email").value.trim();
+        const p = document.getElementById("password").value;
+        if (!e || p.length < 6) {
+          msg.textContent = "সঠিক ইমেইল এবং কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।";
+          return;
+        }
+        msg.textContent = "অ্যাকাউন্ট তৈরি হচ্ছে...";
+        const p1 = auth.createUserWithEmailAndPassword(e, p).then(function (res) {
+          return db.collection("users").doc(res.user.uid).set({ email: e, createdAt: Date.now() }, { merge: true });
+        });
+        runWithTimeout(p1, "অ্যাকাউন্ট তৈরি হচ্ছে");
+      };
+
+      document.getElementById("loginBtn").onclick = function () {
+        const e = document.getElementById("email").value.trim();
+        const p = document.getElementById("password").value;
+        if (!e || !p) {
+          msg.textContent = "ইমেইল ও পাসওয়ার্ড দিন।";
+          return;
+        }
+        msg.textContent = "লগইন হচ্ছে...";
+        const p1 = auth.signInWithEmailAndPassword(e, p);
+        runWithTimeout(p1, "লগইন হচ্ছে");
+      };
+
+      document.getElementById("logoutBtn").onclick = function () {
+        auth.signOut();
+      };
+    }
+  </script>
+</body>
+</html>
