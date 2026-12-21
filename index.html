@@ -5,126 +5,303 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NISSHO HISABGHOR</title>
   <style>
-    body { font-family: sans-serif; padding: 20px; background: #121212; color: #fff; }
-    .box { background: #1e1e1e; padding: 16px; border-radius: 10px; max-width: 420px; margin: auto; }
-    input, button { width: 100%; padding: 12px; margin-top: 10px; border-radius: 6px; border: none; box-sizing: border-box; font-size: 15px; }
-    button { background: #4da3ff; color: #000; font-weight: bold; cursor: pointer; }
-    .logout-btn { background: #ff6b6b; color: #fff; margin-top: 16px; }
-    #msg { margin-top: 14px; padding: 10px; background: #2a2a2a; border-radius: 6px; color: #8be9fd; word-break: break-word; }
+    * { box-sizing: border-box; }
+    body { font-family: sans-serif; margin: 0; padding: 14px; background: #121212; color: #fff; }
+    .box { background: #1e1e1e; padding: 16px; border-radius: 12px; max-width: 460px; margin: 0 auto 14px; }
+    h2, h3 { margin: 0 0 10px; }
+    input, select, button {
+      width: 100%; padding: 11px; margin-top: 8px; border-radius: 8px;
+      border: 1px solid #333; background: #262626; color: #fff; font-size: 15px;
+    }
+    input::placeholder { color: #aaa; }
+    button { background: #4da3ff; color: #000; font-weight: bold; border: none; cursor: pointer; margin-top: 10px; }
+    button:active { opacity: 0.85; }
+    .logout-btn { background: #ff6b6b; color: #fff; margin-top: 8px; }
+    #msg { margin-top: 12px; padding: 10px; background: #2a2a2a; border-radius: 8px; color: #8be9fd; font-size: 14px; word-break: break-word; }
     #appBox { display: none; }
+    .user-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .user-bar p { margin: 0; font-size: 13px; color: #ccc; word-break: break-all; }
+    .user-bar button { width: auto; padding: 7px 12px; margin: 0; font-size: 13px; }
+    .summary { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .card { background: #262626; padding: 10px; border-radius: 8px; text-align: center; }
+    .card small { display: block; color: #bbb; font-size: 12px; margin-bottom: 4px; }
+    .card strong { font-size: 17px; }
+    .green { color: #50fa7b; }
+    .red { color: #ff6b6b; }
+    .yellow { color: #f1fa8c; }
+    .blue { color: #8be9fd; }
+    .balance-card { grid-column: span 2; background: #1a2a3a; border: 1px solid #4da3ff44; }
+    .entry-item {
+      background: #262626; padding: 10px 12px; border-radius: 8px; margin-top: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .entry-info { flex: 1; }
+    .entry-title { font-size: 14px; font-weight: bold; }
+    .entry-meta { font-size: 12px; color: #aaa; margin-top: 3px; }
+    .entry-right { text-align: right; }
+    .entry-amt { font-weight: bold; font-size: 15px; display: block; }
+    .del-btn {
+      background: #3a2323; color: #ff6b6b; border: 1px solid #ff6b6b55;
+      padding: 4px 8px; font-size: 11px; margin-top: 5px; width: auto; border-radius: 5px;
+    }
+    .empty { text-align: center; color: #888; font-size: 14px; padding: 12px 0; }
   </style>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head>
 <body>
+
+  <!-- লগইন ও সাইন-আপ স্ক্রিন -->
   <div class="box" id="authBox">
     <h2>NISSHO HISABGHOR</h2>
     <input type="email" id="email" placeholder="ইমেইল দিন" />
     <input type="password" id="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" />
     <button id="signupBtn">নতুন অ্যাকাউন্ট তৈরি করুন</button>
     <button id="loginBtn">লগইন করুন</button>
-    <div id="msg">লোড হচ্ছে...</div>
+    <div id="msg">Firebase প্রস্তুত...</div>
   </div>
 
-  <div class="box" id="appBox">
-    <h2>NISSHO HISABGHOR</h2>
-    <p id="userInfo">লগইন সম্পন্ন হয়েছে</p>
-    <p>এখন এখান থেকে হিসাব সেভ ও দেখা যাবে।</p>
-    <button class="logout-btn" id="logoutBtn">লগআউট করুন</button>
+  <!-- মূল হিসাবের স্ক্রিন -->
+  <div id="appBox">
+    <div class="box">
+      <div class="user-bar">
+        <div>
+          <h2>NISSHO HISABGHOR</h2>
+          <p id="userEmail"></p>
+        </div>
+        <button class="logout-btn" id="logoutBtn">লগআউট</button>
+      </div>
+
+      <div class="summary">
+        <div class="card balance-card">
+          <small>বর্তমান নগদ ব্যালেন্স (আয় - ব্যয়)</small>
+          <strong class="blue" id="sumBalance">০ ৳</strong>
+        </div>
+        <div class="card">
+          <small>মোট আয় (নগদ +)</small>
+          <strong class="green" id="sumIncome">০ ৳</strong>
+        </div>
+        <div class="card">
+          <small>মোট ব্যয় (নগদ -)</small>
+          <strong class="red" id="sumExpense">০ ৳</strong>
+        </div>
+        <div class="card">
+          <small>মোট পাওনা</small>
+          <strong class="yellow" id="sumDueIn">০ ৳</strong>
+        </div>
+        <div class="card">
+          <small>মোট দেনা</small>
+          <strong class="red" id="sumDueOut">০ ৳</strong>
+        </div>
+      </div>
+
+      <h3>নতুন হিসাব যোগ করুন</h3>
+      <select id="entryType">
+        <option value="income">নগদ আয় (+)</option>
+        <option value="expense">নগদ ব্যয় (-)</option>
+        <option value="due_in">পাওনা (অন্যের কাছে পাবো)</option>
+        <option value="due_out">দেনা (অন্যকে দেবো)</option>
+      </select>
+      <input type="number" id="entryAmount" placeholder="টাকার পরিমাণ (যেমন: 500)" min="1" step="any" />
+      <input type="text" id="entryNote" placeholder="বিবরণ / কার নাম (যেমন: দোকান বিক্রি / রহিম)" />
+      <button id="saveBtn">হিসাব সেভ করুন</button>
+      <div id="appMsg" style="display:none; margin-top:10px; padding:8px; background:#2a2a2a; border-radius:6px; font-size:13px; color:#8be9fd;"></div>
+    </div>
+
+    <div class="box">
+      <h3>সংরক্ষিত হিসাবের তালিকা</h3>
+      <div id="entriesList"><div class="empty">হিসাব লোড হচ্ছে...</div></div>
+    </div>
   </div>
 
   <script>
-    const msg = document.getElementById("msg");
+    const firebaseConfig = {
+      apiKey: "AIzaSyDX0Dxi_4USEN3rzSw_2UVWnPrFpqRYb_g",
+      authDomain: "nissho-hisabghor.firebaseapp.com",
+      projectId: "nissho-hisabghor",
+      storageBucket: "nissho-hisabghor.firebasestorage.app",
+      messagingSenderId: "1090510298123",
+      appId: "1:1090510298123:web:dcbed04acfde8dd550fb0e",
+      measurementId: "G-9ZPL99FS85"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
     const authBox = document.getElementById("authBox");
     const appBox = document.getElementById("appBox");
-    const userInfo = document.getElementById("userInfo");
+    const msg = document.getElementById("msg");
+    const appMsg = document.getElementById("appMsg");
+    const userEmail = document.getElementById("userEmail");
+    const entriesList = document.getElementById("entriesList");
 
-    function showApp(user) {
-      authBox.style.display = "none";
-      appBox.style.display = "block";
-      userInfo.textContent = "স্বাগতম! লগইনকৃত অ্যাকাউন্ট: " + user.email;
+    let currentUser = null;
+    let unsubscribeEntries = null;
+
+    const typeLabels = {
+      income: { text: "নগদ আয়", cls: "green", sign: "+" },
+      expense: { text: "নগদ ব্যয়", cls: "red", sign: "-" },
+      due_in: { text: "পাওনা", cls: "yellow", sign: "" },
+      due_out: { text: "দেনা", cls: "red", sign: "" }
+    };
+
+    function showAppStatus(text, isError) {
+      appMsg.style.display = "block";
+      appMsg.style.color = isError ? "#ff6b6b" : "#50fa7b";
+      appMsg.textContent = text;
+      setTimeout(() => { appMsg.style.display = "none"; }, 4000);
     }
 
-    function showAuth() {
-      appBox.style.display = "none";
-      authBox.style.display = "block";
+    function formatDate(ts) {
+      if (!ts) return "";
+      const d = new Date(ts);
+      return d.toLocaleDateString("bn-BD", { day: "numeric", month: "short", year: "numeric" });
     }
 
-    if (typeof firebase === "undefined") {
-      msg.textContent = "Firebase SDK লোড হয়নি (নেটওয়ার্ক বা content:// ব্লক হতে পারে)।";
-    } else {
-      const firebaseConfig = {
-        apiKey: "AIzaSyDX0Dxi_4USEN3rzSw_2UVWnPrFpqRYb_g",
-        authDomain: "nissho-hisabghor.firebaseapp.com",
-        projectId: "nissho-hisabghor",
-        storageBucket: "nissho-hisabghor.firebasestorage.app",
-        messagingSenderId: "1090510298123",
-        appId: "1:1090510298123:web:dcbed04acfde8dd550fb0e",
-        measurementId: "G-9ZPL99FS85"
-      };
+    function loadEntries(uid) {
+      if (unsubscribeEntries) unsubscribeEntries();
+      entriesList.innerHTML = '<div class="empty">হিসাব লোড হচ্ছে...</div>';
 
-      firebase.initializeApp(firebaseConfig);
-      const auth = firebase.auth();
-      const db = firebase.firestore();
-      msg.textContent = "Firebase প্রস্তুত। নতুন ইমেইল ও পাসওয়ার্ড দিয়ে চেষ্টা করুন।";
+      unsubscribeEntries = db.collection("users").doc(uid).collection("entries")
+        .orderBy("createdAt", "desc")
+        .onSnapshot(function (snapshot) {
+          let income = 0, expense = 0, dueIn = 0, dueOut = 0;
 
-      auth.onAuthStateChanged(function (user) {
-        if (user) showApp(user);
-        else showAuth();
-      });
+          if (snapshot.empty) {
+            entriesList.innerHTML = '<div class="empty">এখনো কোনো হিসাব যোগ করা হয়নি।</div>';
+          } else {
+            entriesList.innerHTML = "";
+            snapshot.forEach(function (doc) {
+              const data = doc.data();
+              const amt = Number(data.amount) || 0;
+              if (data.type === "income") income += amt;
+              else if (data.type === "expense") expense += amt;
+              else if (data.type === "due_in") dueIn += amt;
+              else if (data.type === "due_out") dueOut += amt;
 
-      function runWithTimeout(promise, actionText) {
-        let done = false;
-        const timer = setTimeout(function () {
-          if (!done) {
-            msg.textContent = actionText + "—সার্ভার থেকে ১০ সেকেন্ডে কোনো উত্তর আসেনি। content:// ফাইলের বদলে লোকাল সার্ভার/হোস্টিং বা নেটওয়ার্ক চেক করুন।";
+              const info = typeLabels[data.type] || { text: data.type, cls: "blue", sign: "" };
+              const item = document.createElement("div");
+              item.className = "entry-item";
+              item.innerHTML = `
+                <div class="entry-info">
+                  <div class="entry-title">${escapeHtml(data.note || info.text)}</div>
+                  <div class="entry-meta">${info.text} • ${formatDate(data.createdAt)}</div>
+                </div>
+                <div class="entry-right">
+                  <span class="entry-amt ${info.cls}">${info.sign}${amt.toLocaleString("en-BD")} ৳</span>
+                  <button class="del-btn" data-id="${doc.id}">ডিলিট</button>
+                </div>
+              `;
+              item.querySelector(".del-btn").onclick = function () {
+                deleteEntry(doc.id);
+              };
+              entriesList.appendChild(item);
+            });
           }
-        }, 10000);
 
-        promise
-          .then(function (res) {
-            done = true;
-            clearTimeout(timer);
-            return res;
-          })
-          .catch(function (err) {
-            done = true;
-            clearTimeout(timer);
-            msg.textContent = "এরর: " + (err.code || "") + " — " + (err.message || err);
-          });
+          document.getElementById("sumIncome").textContent = income.toLocaleString("en-BD") + " ৳";
+          document.getElementById("sumExpense").textContent = expense.toLocaleString("en-BD") + " ৳";
+          document.getElementById("sumBalance").textContent = (income - expense).toLocaleString("en-BD") + " ৳";
+          document.getElementById("sumDueIn").textContent = dueIn.toLocaleString("en-BD") + " ৳";
+          document.getElementById("sumDueOut").textContent = dueOut.toLocaleString("en-BD") + " ৳";
+        }, function (err) {
+          entriesList.innerHTML = '<div class="empty" style="color:#ff6b6b;">লোড করতে সমস্যা: ' + err.message + '</div>';
+        });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, function (m) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+      });
+    }
+
+    function deleteEntry(id) {
+      if (!currentUser) return;
+      db.collection("users").doc(currentUser.uid).collection("entries").doc(id).delete()
+        .then(() => showAppStatus("হিসাব ডিলিট হয়েছে।", false))
+        .catch(err => showAppStatus("ডিলিট সমস্যা: " + err.message, true));
+    }
+
+    auth.onAuthStateChanged(function (user) {
+      currentUser = user;
+      if (user) {
+        authBox.style.display = "none";
+        appBox.style.display = "block";
+        userEmail.textContent = user.email;
+        loadEntries(user.uid);
+      } else {
+        if (unsubscribeEntries) unsubscribeEntries();
+        appBox.style.display = "none";
+        authBox.style.display = "block";
+        msg.textContent = "ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন।";
+      }
+    });
+
+    document.getElementById("saveBtn").onclick = function () {
+      if (!currentUser) return;
+      const type = document.getElementById("entryType").value;
+      const amount = parseFloat(document.getElementById("entryAmount").value);
+      const note = document.getElementById("entryNote").value.trim();
+
+      if (!amount || amount <= 0) {
+        showAppStatus("সঠিক টাকার পরিমাণ লিখুন।", true);
+        return;
       }
 
-      document.getElementById("signupBtn").onclick = function () {
-        const e = document.getElementById("email").value.trim();
-        const p = document.getElementById("password").value;
-        if (!e || p.length < 6) {
-          msg.textContent = "সঠিক ইমেইল এবং কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।";
-          return;
-        }
-        msg.textContent = "অ্যাকাউন্ট তৈরি হচ্ছে...";
-        const p1 = auth.createUserWithEmailAndPassword(e, p).then(function (res) {
-          return db.collection("users").doc(res.user.uid).set({ email: e, createdAt: Date.now() }, { merge: true });
-        });
-        runWithTimeout(p1, "অ্যাকাউন্ট তৈরি হচ্ছে");
-      };
+      const btn = document.getElementById("saveBtn");
+      btn.disabled = true;
+      btn.textContent = "সেভ হচ্ছে...";
 
-      document.getElementById("loginBtn").onclick = function () {
-        const e = document.getElementById("email").value.trim();
-        const p = document.getElementById("password").value;
-        if (!e || !p) {
-          msg.textContent = "ইমেইল ও পাসওয়ার্ড দিন।";
-          return;
-        }
-        msg.textContent = "লগইন হচ্ছে...";
-        const p1 = auth.signInWithEmailAndPassword(e, p);
-        runWithTimeout(p1, "লগইন হচ্ছে");
-      };
+      db.collection("users").doc(currentUser.uid).collection("entries").add({
+        type: type,
+        amount: amount,
+        note: note || (typeLabels[type] ? typeLabels[type].text : ""),
+        createdAt: Date.now()
+      })
+      .then(function () {
+        document.getElementById("entryAmount").value = "";
+        document.getElementById("entryNote").value = "";
+        showAppStatus("হিসাব সফলভাবে সেভ হয়েছে!", false);
+      })
+      .catch(function (err) {
+        showAppStatus("সেভ হয়নি: " + err.message, true);
+      })
+      .finally(function () {
+        btn.disabled = false;
+        btn.textContent = "হিসাব সেভ করুন";
+      });
+    };
 
-      document.getElementById("logoutBtn").onclick = function () {
-        auth.signOut();
-      };
-    }
+    document.getElementById("signupBtn").onclick = function () {
+      const e = document.getElementById("email").value.trim();
+      const p = document.getElementById("password").value;
+      if (!e || p.length < 6) {
+        msg.textContent = "সঠিক ইমেইল এবং কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।";
+        return;
+      }
+      msg.textContent = "অ্যাকাউন্ট তৈরি হচ্ছে...";
+      auth.createUserWithEmailAndPassword(e, p)
+        .then(res => db.collection("users").doc(res.user.uid).set({ email: e, createdAt: Date.now() }, { merge: true }))
+        .catch(err => msg.textContent = "এরর: " + err.code + " — " + err.message);
+    };
+
+    document.getElementById("loginBtn").onclick = function () {
+      const e = document.getElementById("email").value.trim();
+      const p = document.getElementById("password").value;
+      if (!e || !p) {
+        msg.textContent = "ইমেইল ও পাসওয়ার্ড দিন।";
+        return;
+      }
+      msg.textContent = "লগইন হচ্ছে...";
+      auth.signInWithEmailAndPassword(e, p)
+        .catch(err => msg.textContent = "এরর: " + err.code + " — " + err.message);
+    };
+
+    document.getElementById("logoutBtn").onclick = function () {
+      auth.signOut();
+    };
   </script>
 </body>
 </html>
