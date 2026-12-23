@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0F2344">
+<title>NISSHO HISHABGHOR</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#0A1629;--card:#10213D;--soft:#172B4D;--text:#F5F7FB;--muted:#9AAAC4;--line:#223A62;--navy:#0F2344;--gold:#F5A623;--green:#34A86A;--red:#E5645F}
+[data-theme=light]{--bg:#F6F7FB;--card:#fff;--soft:#EEF1F8;--text:#0F2344;--muted:#5C6B86;--line:#DCE2EE;--green:#22804D;--red:#C7423D}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,'Segoe UI',sans-serif;font-size:14px}
+.shell{max-width:440px;margin:0 auto;min-height:100vh;padding-bottom:84px}
+[hidden]{display:none!important}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0}
+input,select{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--text)}
+label{display:block;margin-top:10px;font-size:12px;color:var(--muted)}label input,label select{margin-top:4px;font-size:14px;color:var(--text)}
+.btn{display:block;width:100%;padding:12px;margin-top:10px;border-radius:12px;font-weight:700;text-align:center;text-decoration:none;background:var(--gold);color:#0F2344}
+.btn.alt{background:var(--soft);color:var(--text);border:1px solid var(--line)}
+.btn.danger{background:var(--red);color:#fff}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 12px 0}
+.card h3{margin:0 0 8px;font-size:14px}
+.muted{color:var(--muted);font-size:12px}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.splash{position:fixed;inset:0;z-index:100;background:var(--navy);display:flex;align-items:center;justify-content:center}
+.splash img{width:180px}
+.auth{padding:24px 0}.auth>img{display:block;width:140px;margin:0 auto}
+header{background:linear-gradient(135deg,#0F2344,#1B3A6B);color:#fff;padding:12px 14px 16px;border-radius:0 0 22px 22px;border-bottom:3px solid var(--gold)}
+.top{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;line-height:1.15}
+.brand img{width:38px;height:38px;border-radius:10px}.brand b{color:var(--gold);display:block}.brand span{font-size:11px}
+.ibtn{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;position:relative;font-size:18px}
+.badge{position:absolute;top:-4px;right:-4px;min-width:17px;padding:1px 4px;border-radius:9px;background:var(--red);font-size:11px;font-weight:700}
+.pill{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:10px;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;text-align:left}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#0F2344;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.net{background:linear-gradient(135deg,#16325F,#0F2344);color:#fff;border-color:var(--gold)}
+.net strong{display:block;font-size:28px;color:var(--gold)}.net .muted{color:#C5D0E6}
+.net button{float:right;background:rgba(255,255,255,.14);color:#fff;border-radius:10px;padding:8px 10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 12px 0}
+.stat{border-radius:16px;padding:14px;color:#fff;text-align:left}.stat b{display:block;font-size:20px}
+.g{background:#22704A}.r{background:#A63F3B}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.quick button{padding:14px 6px;border-radius:14px;background:var(--soft);color:var(--text);font-weight:700}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:11px 10px;margin-top:8px;border-radius:12px;background:var(--soft);color:var(--text);text-align:left}
+.item .muted{display:block}
+.bar{height:8px;border-radius:8px;background:var(--soft);overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--gold)}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding:8px 4px}
+nav button{background:none;color:var(--muted);font-size:11px;font-weight:700}nav button span{display:block;font-size:18px}
+nav button.on{color:var(--gold)}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:14px}
+.box{width:100%;max-width:400px;max-height:90vh;overflow:auto;background:var(--card);border-radius:18px;padding:16px}
+.box h3{margin:0}
+#toast{position:fixed;z-index:110;bottom:92px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;padding:9px 16px;border-radius:20px;background:var(--green);color:#fff;font-weight:700}
+#toast.err{background:var(--red)}
+@media print{:root,[data-theme]{--text:#000!important;--muted:#444!important}nav,header,#toast,.noprint{display:none!important}body{background:#fff;color:#000}.card{border-color:#ccc;background:#fff}.printlogo{display:block!important;width:90px;margin:0 auto}}
+.printlogo{display:none}
+
+/* রেফারেন্স থিম */
+:root{--bg:#061229;--card:#0C1B36;--soft:#14264A;--text:#FFFFFF;--muted:#A7B4CF;--line:#22365F;--gold:#F5B52E;--green:#2FCB6E;--red:#FF5A63;
+--g-bg:linear-gradient(160deg,#14603F,#0B3A2A);--g-tx:#fff;--r-bg:linear-gradient(160deg,#6E1E45,#43142F);--r-tx:#fff;
+--q1:linear-gradient(160deg,#0F4536,#0A2B27);--q2:linear-gradient(160deg,#242A55,#171B3A);--q3:linear-gradient(160deg,#103C86,#0A2657);--q4:linear-gradient(160deg,#5A3A18,#38240F);--qtx:#fff;--nav:#081631;--navon:#F5B52E}
+[data-theme=light]{--bg:#F3F5FB;--card:#FFFFFF;--soft:#EEF1F9;--text:#0B1F4D;--muted:#5D6B8A;--line:#E0E6F2;--green:#13994D;--red:#D9202E;
+--g-bg:#D5F3E0;--g-tx:#0A5C2E;--r-bg:#FBDADF;--r-tx:#7A0F1B;--q1:#D9F3E3;--q2:#FCE0E5;--q3:#D8E6FC;--q4:#FDE8CC;--qtx:#0B1F4D;--nav:#FFFFFF;--navon:#0B3A8C}
+.ic{width:24px;height:24px;vertical-align:middle;flex-shrink:0}
+header{background:linear-gradient(135deg,#071A40,#0B2A63);border-bottom:0;padding:12px 14px 58px;border-radius:0}
+.brand{text-align:left;flex:1;margin-left:8px}.brand b{color:#fff;font-size:19px}.brand span{color:var(--gold);font-size:19px}
+.ibtn{background:none}.ibtn .ic{width:28px;height:28px}
+.pill{position:relative;z-index:2;width:calc(100% - 24px);margin:-50px 12px 0;background:#fff;color:#0B1F4D;border-radius:18px;box-shadow:0 8px 20px rgba(3,12,34,.25)}
+[data-theme=dark] .pill{background:#14264A;color:#fff;border:1px solid var(--line)}
+.pill>span:nth-child(2){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.avatar{width:50px;height:50px;background:#D8E6FC;color:#0B3A8C;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.avatar .ic{width:34px;height:34px}
+.net{display:flex;justify-content:space-between;align-items:center;gap:8px;background:linear-gradient(135deg,#0B2259,#10409A);border-color:#2E66C9}
+[data-theme=dark] .net{background:linear-gradient(135deg,#081B45,#0C2F73);box-shadow:0 0 14px rgba(44,125,255,.35)}
+.net strong{color:#fff;font-size:32px}
+.net .side{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.net .side .ic{width:80px;height:56px}
+.net button{float:none;background:none;padding:2px}
+.stat{text-align:center;border:1px solid var(--line)}.stat .ic{width:44px;height:44px;display:block;margin:0 auto 4px}.stat b{font-size:22px}
+.g{background:var(--g-bg);color:var(--g-tx)}.r{background:var(--r-bg);color:var(--r-tx)}
+.card h3{font-size:16px;display:flex;align-items:center;gap:6px}
+.quick button{color:var(--qtx);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:15px;border:1px solid var(--line)}.quick .ic{width:40px;height:40px}
+.quick .q1{background:var(--q1)}.quick .q2{background:var(--q2)}.quick .q3{background:var(--q3)}.quick .q4{background:var(--q4)}
+.dept{display:flex;align-items:center;gap:12px;width:100%;padding:11px 4px;background:none;color:var(--text);font-weight:700;border-bottom:1px solid var(--line);text-align:left}
+.dept:last-child{border-bottom:0}.dept span{flex:1}
+nav{background:var(--nav)}nav button{color:var(--text)}nav button .ic{display:block;margin:0 auto 2px;width:26px;height:26px}nav button.on{color:var(--navon)}
+.search{margin:12px 12px 0;width:calc(100% - 24px)}
+.calc input{text-align:right;font-size:24px;font-weight:700}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.keys button{padding:12px 0;border-radius:12px;background:var(--soft);color:var(--text);font-size:18px;font-weight:700}
+.keys button.op{background:var(--q3)}.keys button.eq{background:var(--gold);color:#0B1F4D}
+.seg button.on{background:var(--gold);color:#0B1F4D}
+.splash{flex-direction:column;background:#FBF5EA;color:#0B1F4D;text-align:center;overflow:hidden}
+.splash .art,.auth .art{width:210px;height:170px;position:relative;z-index:1}.auth .art{width:150px;height:122px}
+.title{font-size:34px;font-weight:900;line-height:1.05;color:#0B1F4D;position:relative;z-index:1}.title b{display:block;color:#D99A1E}
+.tagline{color:#0B1F4D;font-weight:800;font-size:16px;margin-top:8px;position:relative;z-index:1}
+.swoosh{width:120px;height:3px;border-radius:3px;background:#E5A824;margin:8px auto 0;position:relative;z-index:1}
+.waves{position:absolute;left:0;bottom:0;width:100%;height:34%}
+.spin{position:absolute;bottom:13%;width:40px;height:40px;border-radius:50%;border:4px solid rgba(255,255,255,.25);border-top-color:#F5B52E;animation:sp 1s linear infinite}
+.load{position:absolute;bottom:8%;color:#fff;font-weight:700}
+@keyframes sp{to{transform:rotate(360deg)}}
+.hero{text-align:center;background:#FBF5EA;margin:0 12px;padding:16px 10px 18px;border-radius:22px}.hero .art{display:block;margin:0 auto}
+.apps a{color:#fff}.bk{background:#D6246C}.ng{background:#E4581E}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3.5h16L18 13V9a6 6 0 0 0-6-6zM10 19.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5" fill="currentColor"/><path d="M3.5 21c0-5 4-7.5 8.5-7.5s8.5 2.500 8.500 7.5z" fill="currentColor"/></symbol><symbol id="i-bag" viewBox="0 0 24 24"><path d="M8.500 3h7L13.500 7h-3z" fill="#1E9E55"/><path d="M10.500 7h3c4 2 7 6.500 7 10 0 3-2.500 4.500-8.500 4.500S3.500 20 3.500 17c0-3.500 3-8 7-10z" fill="#27B765"/><text x="12" y="18.500" font-size="10" font-weight="bold" text-anchor="middle" fill="#fff">$</text></symbol><symbol id="i-shake" viewBox="0 0 24 24"><path d="M1 7l4-2 4 8-4 2z" fill="#B3121F"/><path d="M23 7l-4-2-4 8 4 2z" fill="#B3121F"/><path d="M6 7l4-1 3 1 5-.5 1 7-5 5c-1 1-2 .3-2.500 0-.8.8-2 .5-2.500-.3-.8.3-1.800-.2-2-1-1 0-1.800-.7-1.500-1.700L5 14z" fill="#E5323F"/><path d="M13 7l-4 4c.5 1.500 2.500 1.500 4-.5l5 4.500" fill="none" stroke="#8E0E18" stroke-width="1.2" stroke-linecap="round"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.500 1L4 14h6l-1.500 9L19 9.500h-6.500z" fill="#FDBA12"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 2l9 10h-5.500v10h-7V12H3z" fill="#1DB954"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 22L3 12h5.500V2h7v10H21z" fill="#EE2B37"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><rect x="4" y="3" width="14" height="6" rx="1.500" fill="#4C8DF0"/><rect x="2" y="6" width="20" height="15" rx="3" fill="#1558C9"/><rect x="14" y="11" width="9" height="6" rx="2" fill="#7FB2FF"/><circle cx="17" cy="14" r="1.300" fill="#fff"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 2h14v20l-2.300-1.600L14.400 22 12 20.400 9.600 22l-2.300-1.600L5 22z" fill="#F4821F"/><path d="M8.500 7h7M8.500 11h7M8.500 15h5" stroke="#fff" stroke-width="1.800" stroke-linecap="round"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><g fill="#2767D9"><rect x="3" y="3" width="8" height="8" rx="1.500"/><rect x="13" y="3" width="8" height="8" rx="1.500"/><rect x="3" y="13" width="8" height="8" rx="1.500"/><rect x="13" y="13" width="8" height="8" rx="1.500"/></g></symbol><symbol id="i-people" viewBox="0 0 24 24"><g fill="#22B35C"><circle cx="9" cy="7" r="4"/><path d="M1.500 20c0-9 15-9 15 0z"/><circle cx="17.500" cy="9" r="3"/><path d="M16 14c5-.5 7 2 7 6h-5c0-2.500-.5-4.500-2-6z"/></g></symbol><symbol id="i-pot" viewBox="0 0 24 24"><path d="M6 7h12c3 3 3 9 0 13-1 1.500-11 1.500-12 0-3-4-3-10 0-13z" fill="#F2B01E"/><rect x="5" y="3" width="14" height="3.500" rx="1.500" fill="#C98A0B"/></symbol><symbol id="i-bars" viewBox="0 0 24 24"><g fill="#3B82F6"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="4" width="4" height="17" rx="1"/><rect x="17" y="9" width="4" height="12" rx="1"/></g></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="none" stroke="#3B82F6" stroke-width="4"/><circle cx="12" cy="12" r="9.800" fill="none" stroke="#3B82F6" stroke-width="3" stroke-dasharray="3.6 4.1"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M12 2L1.500 11H4v10.500h6V15h4v6.500h6V11h2.500z" fill="currentColor"/></symbol><symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21v-8h3v8M10.500 21V6h3v15M16 21V10h3v11"/></g></symbol><symbol id="i-dots" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="4" r="2.500"/><circle cx="12" cy="12" r="2.500"/><circle cx="12" cy="20" r="2.500"/></g></symbol><symbol id="i-trend" viewBox="0 0 80 56"><g fill="#25C26A"><rect x="6" y="40" width="12" height="12"/><rect x="24" y="32" width="12" height="20"/><rect x="42" y="24" width="12" height="28"/><rect x="60" y="14" width="12" height="38"/></g><path d="M4 32L24 20l12 5L64 6M52 4h13v12" fill="none" stroke="#3BE083" stroke-width="4" stroke-linecap="round"/></symbol><symbol id="i-art" viewBox="0 0 210 170"><path d="M40 82V62L104 14l26 20V22h16v24l24 18-8 10-54-40-52 40z" fill="#0B1F4D"/><path d="M46 70h12v52H46z" fill="#0B1F4D"/><g fill="#D99A1E"><path d="M88 58h13v13H88zM105 58h13v13h-13zM88 75h13v13H88zM105 75h13v13h-13z"/></g><path d="M18 134C80 126 130 100 178 62l-7-6 29-8-8 29-6-8C140 112 82 140 18 134z" fill="#1E8A55"/><path d="M18 134C80 122 130 96 178 62l-7-6 29-8-8 29-6-8C150 96 100 126 18 134z" fill="#E5A824"/><g fill="#F2B72F" stroke="#A96F0B" stroke-width="2"><path d="M122 134h32v12a16 6 0 0 1-32 0z"/><ellipse cx="138" cy="134" rx="16" ry="6"/><path d="M160 100h32v46a16 6 0 0 1-32 0z"/><ellipse cx="176" cy="100" rx="16" ry="6"/><path d="M160 112a16 6 0 0 0 32 0M160 124a16 6 0 0 0 32 0M160 136a16 6 0 0 0 32 0" fill="none"/></g></symbol></svg>
+<div class="splash" id="splash"><svg class="art" aria-hidden="true"><use href="#i-art"/></svg><div class="title">NISSHO<b>HISHABGHOR</b></div><div class="tagline">আপনার অর্থ, আপনার হিসাব।</div><div class="swoosh"></div>
+<svg class="waves" viewBox="0 0 400 200" preserveAspectRatio="none"><path d="M0 70C90 0 170 100 260 70S360 10 400 20V200H0z" fill="#E5A824"/><path d="M0 85C90 20 170 115 260 88S360 35 400 42V200H0z" fill="#0B2A63"/><path d="M0 140C110 90 220 170 400 100V200H0z" fill="#071A40"/></svg>
+<div class="spin"></div><div class="load">Loading...</div></div>
+<div class="shell">
+
+<div class="auth" id="auth" hidden>
+  <div class="hero"><svg class="art" aria-hidden="true"><use href="#i-art"/></svg><div class="title">NISSHO<b>HISHABGHOR</b></div><div class="tagline">আপনার অর্থ, আপনার হিসাব।</div><div class="swoosh"></div></div>
+  <div class="card">
+    <h3>মোবাইল নম্বর দিয়ে লগইন</h3>
+    <input id="phone" type="tel" maxlength="11" placeholder="01XXXXXXXXX">
+    <button class="btn" id="otpSend">OTP পাঠান</button>
+    <div id="otpBox" hidden>
+      <input id="otp" type="tel" maxlength="6" placeholder="৬ সংখ্যার OTP">
+      <button class="btn" id="otpVerify">যাচাই করুন</button>
+    </div>
+    <div id="captcha"></div>
+  </div>
+  <div class="card">
+    <h3>Google বা ইমেইল</h3>
+    <button class="btn alt" id="google">Google দিয়ে লগইন</button>
+    <input id="email" type="email" placeholder="ইমেইল">
+    <input id="pass" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)">
+    <div class="row"><button class="btn" id="login">লগইন</button><button class="btn alt" id="signup">নতুন অ্যাকাউন্ট</button></div>
+    <button class="btn alt" id="forgot">পাসওয়ার্ড ভুলে গেছি</button>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <div class="top">
+      <button class="ibtn" data-go="more" aria-label="মেনু"><svg class="ic " aria-hidden="true"><use href="#i-menu"/></svg></button>
+      <div class="brand"><div><b>NISSHO</b><span>HISHABGHOR</span></div></div>
+      <button class="ibtn" id="bell" aria-label="নোটিফিকেশন"><svg class="ic " aria-hidden="true"><use href="#i-bell"/></svg><span class="badge" id="bellCount" hidden></span></button>
+    </div>
+  </header>
+  <button class="pill" id="profilePill"><span class="avatar" id="avatar"></span><span><b id="uName"></b><br><small id="uSub"></small></span><svg class="ic " aria-hidden="true"><use href="#i-next"/></svg></button>
+
+  <section id="v-home">
+    <div class="card net"><div><div class="muted">মোট আর্থিক অবস্থান (Net Balance)</div><strong id="net">৳ 0</strong><div class="muted" id="cash"></div></div>
+      <div class="side"><button id="eye" aria-label="ব্যালেন্স লুকান">👁</button><svg class="ic " aria-hidden="true"><use href="#i-trend"/></svg></div></div>
+    <div class="two">
+      <button class="stat g" data-people="recv"><svg class="ic " aria-hidden="true"><use href="#i-bag"/></svg>মোট পাওনা<b id="recv">৳ 0</b></button>
+      <button class="stat r" data-people="pay"><svg class="ic " aria-hidden="true"><use href="#i-shake"/></svg>মোট দেনা<b id="pay">৳ 0</b></button>
+    </div>
+    <input class="search" id="homeSearch" type="search" placeholder="🔍 নাম, বিবরণ বা টাকা দিয়ে খুঁজুন">
+    <div class="card" id="homeFound" hidden></div>
+    <div class="card"><h3><svg class="ic " aria-hidden="true"><use href="#i-bolt"/></svg>দ্রুত হিসাব যোগ করুন</h3>
+      <div class="quick">
+        <button class="q1" data-add="lent"><svg class="ic " aria-hidden="true"><use href="#i-up"/></svg>টাকা ধার দিলাম</button><button class="q2" data-add="borrowed"><svg class="ic " aria-hidden="true"><use href="#i-down"/></svg>টাকা ধার নিলাম</button>
+        <button class="q3" data-add="salary"><svg class="ic " aria-hidden="true"><use href="#i-wallet"/></svg>বেতন যোগ</button><button class="q4" data-add="expense"><svg class="ic " aria-hidden="true"><use href="#i-receipt"/></svg>খরচ যোগ</button>
+      </div>
+    </div>
+    <div class="card"><h3><svg class="ic " aria-hidden="true"><use href="#i-grid"/></svg>অন্যান্য বিভাগ</h3>
+      <button class="dept" data-people="all"><svg class="ic " aria-hidden="true"><use href="#i-people"/></svg><span>ব্যক্তির হিসাব</span><svg class="ic " aria-hidden="true"><use href="#i-next"/></svg></button>
+      <button class="dept" data-saving><svg class="ic " aria-hidden="true"><use href="#i-pot"/></svg><span>সঞ্চয়</span><svg class="ic " aria-hidden="true"><use href="#i-next"/></svg></button>
+      <button class="dept" data-go="report"><svg class="ic " aria-hidden="true"><use href="#i-bars"/></svg><span>রিপোর্ট</span><svg class="ic " aria-hidden="true"><use href="#i-next"/></svg></button>
+      <button class="dept" data-go="more"><svg class="ic " aria-hidden="true"><use href="#i-gear"/></svg><span>সেটিংস</span><svg class="ic " aria-hidden="true"><use href="#i-next"/></svg></button>
+    </div>
+    <div class="card calc"><h3>🧮 ক্যালকুলেটর</h3>
+      <input id="calcView" readonly value="0" aria-label="ক্যালকুলেটরের ফল">
+      <div class="keys" id="keys"></div>
+      <button class="btn alt" id="calcUse">ফলাফল হিসাবে যোগ করুন</button>
+    </div>
+    <div class="card"><h3>সাম্প্রতিক ৫টি লেনদেন</h3><div id="recent"></div></div>
+  </section>
+
+  <section id="v-tx" hidden>
+    <div class="card">
+      <input id="search" type="search" placeholder="🔍 নাম বা বিবরণ খুঁজুন">
+      <div class="row seg"><button class="btn alt on" id="byDate">তারিখ অনুযায়ী</button><button class="btn alt" id="byPerson">ব্যক্তি অনুযায়ী</button></div>
+      <div class="row"><select id="filter"><option value="">সব</option><option value="loan">ধার</option><option value="salary">আয়</option><option value="expense">খরচ</option><option value="saving">সঞ্চয়</option></select><input id="fMonth" type="month" aria-label="মাস"></div>
+      <div id="allTx"></div>
+      <button class="btn" data-add="expense">+ নতুন হিসাব</button>
+    </div>
+  </section>
+
+  <section id="v-report" hidden>
+    <img class="printlogo" src="logo.png" alt="">
+    <div class="card"><h3>রিপোর্ট</h3><input id="rMonth" type="month" aria-label="মাস"><div id="report"></div></div>
+    <div class="card noprint"><button class="btn" id="pdf">📄 PDF হিসেবে সেভ</button><button class="btn alt" id="share">📤 শেয়ার করুন</button></div>
+  </section>
+
+  <section id="v-more" hidden>
+    <div class="card">
+      <button class="item" id="mProfile">👤 প্রোফাইল</button>
+      <button class="item" data-people="all">👥 ব্যক্তির হিসাব</button>
+      <button class="item" id="mSaving">🏦 সঞ্চয়ের লক্ষ্য</button>
+      <button class="item" id="mNotif">🔔 ফোন নোটিফিকেশন</button>
+      <button class="item" id="mPin">🔒 PIN লক</button>
+      <button class="item" id="mTheme">🌓 Light / Dark</button>
+      <button class="item" id="mBackup">⬇️ ব্যাকআপ ডাউনলোড</button>
+      <button class="item" id="mRestore">⬆️ ব্যাকআপ ফিরিয়ে আনুন</button>
+      <button class="item neg" id="mReset">🗑️ সব হিসাব মুছে ফেলুন (রিসেট)</button>
+      <button class="item" id="mHelp">❓ সাহায্য</button>
+      <button class="item" id="logout">🚪 লগআউট</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+  </section>
+
+  <nav>
+    <button data-tab="home" class="on"><svg class="ic " aria-hidden="true"><use href="#i-home"/></svg>হোম</button>
+    <button data-tab="tx"><svg class="ic " aria-hidden="true"><use href="#i-swap"/></svg>লেনদেন</button>
+    <button data-tab="report"><svg class="ic " aria-hidden="true"><use href="#i-chart"/></svg>রিপোর্ট</button>
+    <button data-tab="more"><svg class="ic " aria-hidden="true"><use href="#i-dots"/></svg>আরও</button>
+  </nav>
+</div>
+</div>
+
+<div class="modal" id="modal" hidden><div class="box" id="box"></div></div>
+<div id="toast" hidden></div>
+
+<script>
+firebase.initializeApp({apiKey:"AIzaSyDX0Dxi_4USEN3rzSw_2UVWnPrFpqRYb_g",authDomain:"nissho-hisabghor.firebaseapp.com",projectId:"nissho-hisabghor",storageBucket:"nissho-hisabghor.firebasestorage.app",messagingSenderId:"1090510298123",appId:"1:1090510298123:web:dcbed04acfde8dd550fb0e"});
+const auth = firebase.auth(), db = firebase.firestore();
+if (db.enablePersistence) db.enablePersistence().catch(() => {});
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => (n < 0 ? "-" : "") + "৳ " + Math.abs(Math.round((n || 0) * 100) / 100).toLocaleString("en-IN");
+const ymd = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const today = () => ymd(new Date());
+const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
+
+const TYPES = {lent:"ধার দিলাম", borrowed:"ধার নিলাম", got_back:"ফেরত পেলাম", paid_back:"ফেরত দিলাম", salary:"বেতন / আয়", expense:"খরচ", saving:"সঞ্চয়"};
+const ALIAS = {give_credit:"lent", due_in:"lent", take_credit:"borrowed", due_out:"borrowed", cash_in:"salary", income:"salary", cash_out:"expense"};
+const LOAN = ["lent", "borrowed", "got_back", "paid_back"];
+const CATS = ["বাজার", "যাতায়াত", "বাসা ভাড়া", "বিল", "চিকিৎসা", "শিক্ষা", "অন্যান্য"];
+
+let user = null, entries = [], profile = {}, unsubs = [], hidden = false;
+
+function toast(msg, err) {
+  const t = $("toast"); t.textContent = msg; t.className = err ? "err" : ""; t.hidden = false;
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 3000);
+}
+const fail = e => toast("সমস্যা: " + e.message, true);
+const userDoc = () => db.collection("users").doc(user.uid);
+const entryCol = () => userDoc().collection("entries");
+
+/* ---------- হিসাব ---------- */
+const norm = (id, d) => {
+  const type = ALIAS[d.type] || d.type;
+  return {...d, id, type, amount: Number(d.amount) || 0, date: d.date || ymd(new Date(d.createdAt || Date.now())), person: LOAN.includes(type) ? String(d.person || d.note || "নাম নেই").trim() : ""};
+};
+function totals(list) {
+  const t = {recv:0, pay:0, income:0, expense:0, saving:0, cash:0};
+  for (const e of list) {
+    const a = e.amount;
+    if (e.type === "lent") { t.recv += a; t.cash -= a; }
+    else if (e.type === "borrowed") { t.pay += a; t.cash += a; }
+    else if (e.type === "got_back") { t.recv -= a; t.cash += a; }
+    else if (e.type === "paid_back") { t.pay -= a; t.cash -= a; }
+    else if (e.type === "salary") { t.income += a; t.cash += a; }
+    else if (e.type === "expense") { t.expense += a; t.cash -= a; }
+    else if (e.type === "saving") t.saving += a;
+  }
+  t.net = t.cash + t.recv - t.pay;
+  return t;
+}
+const keyOf = n => String(n).normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase();
+function people(list) {
+  const m = new Map();
+  for (const e of list) if (e.person) { const k = keyOf(e.person); if (!m.has(k)) m.set(k, []); m.get(k).push(e); }
+  return [...m].map(([key, l]) => ({key, name: l[0].person.replace(/\s+/g, " "), list: l, ...totals(l)}));
+}
+const personRows = list => list.length ? list.map(p => `<button class="item" data-person="${esc(p.key)}"><span><b>${esc(p.name)}</b><span class="muted">${p.list.length} টি লেনদেন</span></span><span style="text-align:right">${p.recv > 0 ? `<b class="pos">পাবেন ${fmt(p.recv)}</b><br>` : ""}${p.pay > 0 ? `<b class="neg">দেবেন ${fmt(p.pay)}</b>` : ""}${p.recv <= 0 && p.pay <= 0 ? "শোধ" : ""}</span></button>`).join("") : `<p class="muted">কেউ নেই।</p>`;
+const match = (e, q) => (e.person + " " + (e.note || "") + " " + (e.category || "") + " " + (TYPES[e.type] || "") + " " + e.amount + " " + e.date).normalize("NFC").toLowerCase().includes(q);
+let byPerson = false;
+/* ফেরতের টাকা আগে পুরোনো ধার থেকে কাটা হয় */
+function reminders() {
+  const out = [], soon = ymd(new Date(Date.now() + 7 * 864e5));
+  for (const p of people(entries)) {
+    for (const [loan, back] of [["lent", "got_back"], ["borrowed", "paid_back"]]) {
+      let paid = p.list.filter(e => e.type === back).reduce((s, e) => s + e.amount, 0);
+      for (const e of p.list.filter(e => e.type === loan).sort((a, b) => a.date.localeCompare(b.date))) {
+        const used = Math.min(paid, e.amount); paid -= used;
+        const left = e.amount - used;
+        if (left > 0 && e.due && e.due <= soon) out.push({due: e.due, person: p.name, text: (loan === "lent" ? p.name + " থেকে " + fmt(left) + " পাবেন" : p.name + " কে " + fmt(left) + " দিতে হবে") + (e.due < today() ? " (তারিখ পার)" : e.due === today() ? " (আজ)" : " (" + e.due + ")")});
+      }
+    }
+  }
+  const month = today().slice(0, 7), spent = totals(entries.filter(e => e.date.startsWith(month))).expense;
+  if (profile.budget > 0 && spent >= profile.budget * 0.8) out.push({due: today(), text: "এই মাসের বাজেটের " + Math.round(spent / profile.budget * 100) + "% খরচ হয়েছে"});
+  if (profile.salaryDay && Number(profile.salaryDay) === new Date().getDate()) out.push({due: today(), text: "আজ বেতনের তারিখ, বেতন যোগ করুন"});
+  if (new Date().getHours() >= 21 && !entries.some(e => e.type === "expense" && e.date === today())) out.push({due: today(), text: "আজ কোনো খরচ লেখেননি"});
+  return out.sort((a, b) => a.due.localeCompare(b.due));
+}
+
+/* ---------- পর্দা ---------- */
+const sorted = () => [...entries].sort((a, b) => b.date.localeCompare(a.date) || (b.createdAt || 0) - (a.createdAt || 0));
+const txHtml = list => list.length ? list.map(e => {
+  const plus = ["salary", "borrowed", "got_back"].includes(e.type), minus = ["lent", "expense", "paid_back"].includes(e.type);
+  return `<button class="item" data-id="${esc(e.id)}"><span><b>${esc(e.person || e.note || TYPES[e.type])}</b><span class="muted">${esc(TYPES[e.type] || e.type)}${e.category ? " • " + esc(e.category) : ""} • ${esc(e.date)}</span></span><b class="${plus ? "pos" : minus ? "neg" : ""}">${plus ? "+" : minus ? "-" : ""}${fmt(e.amount)}</b></button>`;
+}).join("") : `<p class="muted">এখনো কোনো হিসাব নেই।</p>`;
+
+function render() {
+  const t = totals(entries), m = v => hidden ? "৳ ••••" : fmt(v);
+  $("net").textContent = m(t.net); $("cash").textContent = "হাতে আছে: " + m(t.cash) + " • সঞ্চয়: " + m(t.saving);
+  $("recv").textContent = m(t.recv); $("pay").textContent = m(t.pay);
+  $("recent").innerHTML = txHtml(sorted().slice(0, 5));
+  const q = $("search").value.trim().normalize("NFC").toLowerCase(), f = $("filter").value, mo = $("fMonth").value;
+  const found = sorted().filter(e => (!f || (f === "loan" ? LOAN.includes(e.type) : e.type === f)) && (!mo || e.date.startsWith(mo)) && (!q || match(e, q)));
+  /* ব্যক্তি অনুযায়ী দেখলে প্রত্যেকের পুরো বাকি দেখায় */
+  const keys = new Set(found.filter(e => e.person).map(e => keyOf(e.person)));
+  $("allTx").innerHTML = byPerson ? personRows(people(entries).filter(p => keys.has(p.key))) : txHtml(found);
+  const hq = $("homeSearch").value.trim().normalize("NFC").toLowerCase(), hit = hq ? sorted().filter(e => match(e, hq)) : [];
+  $("homeFound").hidden = !hq;
+  if (hq) $("homeFound").innerHTML = (hit.some(e => e.person) ? "<h3>ব্যক্তি (মোট)</h3>" + personRows(people(entries).filter(p => hit.some(e => e.person && keyOf(e.person) === p.key))) : "") + "<h3>লেনদেন</h3>" + txHtml(hit);
+  const rem = reminders();
+  $("bellCount").textContent = rem.length; $("bellCount").hidden = !rem.length;
+  const name = profile.name || user.displayName || (user.email || "").split("@")[0] || "ব্যবহারকারী";
+  $("uName").textContent = name; $("uSub").textContent = user.email || user.phoneNumber || ""; $("avatar").innerHTML = /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(profile.photo || "") ? `<img src="${profile.photo}" alt="">` : `<svg class="ic"><use href="#i-user"/></svg>`;
+  renderReport(); notify(rem);
+}
+function renderReport() {
+  const mo = $("rMonth").value || today().slice(0, 7);
+  const d = new Date(mo + "-15T00:00:00"); d.setMonth(d.getMonth() - 1);
+  const list = entries.filter(e => e.date.startsWith(mo)), t = totals(list), prev = totals(entries.filter(e => e.date.startsWith(ymd(d).slice(0, 7))));
+  const cats = {};
+  list.filter(e => e.type === "expense").forEach(e => cats[e.category || "অন্যান্য"] = (cats[e.category || "অন্যান্য"] || 0) + e.amount);
+  const diff = t.expense - prev.expense;
+  $("report").innerHTML = `<p>মোট আয়: <b class="pos">${fmt(t.income)}</b><br>মোট খরচ: <b class="neg">${fmt(t.expense)}</b><br>আয় বাদ খরচ: <b>${fmt(t.income - t.expense)}</b><br>সঞ্চয়: <b>${fmt(t.saving)}</b></p><p class="muted">আগের মাসের চেয়ে খরচ ${fmt(Math.abs(diff))} ${diff > 0 ? "বেশি" : "কম"}</p><h3>কোথায় খরচ</h3>` +
+    (Object.keys(cats).length ? Object.entries(cats).sort((a, b) => b[1] - a[1]).map(([c, v]) => `<div>${esc(c)}: ${fmt(v)} (${Math.round(v / t.expense * 100)}%)</div><div class="bar"><i style="width:${v / t.expense * 100}%"></i></div>`).join("") : `<p class="muted">এই মাসে খরচ নেই।</p>`);
+}
+function notify(rem) {
+  if (!("Notification" in window) || Notification.permission !== "granted" || store.get("nh_notif") !== "1" || !rem.length || store.get("nh_last") === today()) return;
+  store.set("nh_last", today());
+  navigator.serviceWorker?.ready.then(r => r.showNotification("Nissho Hishabghor", {body: rem.slice(0, 3).map(x => x.text).join("\n"), icon: "icon-192.png"})).catch(() => {});
+}
+
+/* ---------- পপ-আপ ---------- */
+function open(html) { $("box").innerHTML = html + `<button class="btn alt" data-close>বন্ধ করুন</button>`; $("modal").hidden = false; }
+const close = () => $("modal").hidden = true;
+
+function entryForm(type, old, preset) {
+  const e = old || {type, date: today(), person: preset || ""};
+  const group = [["lent", "got_back"], ["borrowed", "paid_back"]].find(g => g.includes(e.type));
+  open(`<h3>${old ? "হিসাব সম্পাদনা" : "নতুন হিসাব"}</h3>
+  <label>ধরন<select id="eType">${(old ? [e.type] : group || Object.keys(TYPES)).map(k => `<option value="${k}" ${k === e.type ? "selected" : ""}>${TYPES[k]}</option>`).join("")}</select></label>
+  <label>টাকা<input id="eAmt" type="number" inputmode="decimal" min="1" value="${e.amount || ""}"></label>
+  <label id="lPerson">ব্যক্তির নাম<input id="ePerson" list="names" value="${esc(e.person)}"></label>
+  <datalist id="names">${people(entries).map(p => `<option value="${esc(p.name)}">`).join("")}</datalist>
+  <label id="lCat">খাত<select id="eCat">${CATS.map(c => `<option ${c === e.category ? "selected" : ""}>${c}</option>`).join("")}</select></label>
+  <label>তারিখ<input id="eDate" type="date" value="${esc(e.date)}"></label>
+  <label id="lDue">ফেরতের তারিখ (ঐচ্ছিক)<input id="eDue" type="date" value="${esc(e.due || "")}"></label>
+  <label>নোট<input id="eNote" value="${esc(e.note && e.note !== e.person && e.note !== TYPES[e.type] ? e.note : "")}"></label>
+  <div id="payBox"><label>bKash/Nagad নম্বর<input id="eNum" type="tel" maxlength="11" placeholder="01XXXXXXXXX"></label>
+    <button class="btn alt" id="copyNum">📋 নম্বর কপি</button>
+    <div class="row apps"><a class="btn bk" data-pkg="com.bKash.customerapp">bKash অ্যাপ খুলুন</a><a class="btn ng" data-pkg="com.konasl.nagad">Nagad অ্যাপ খুলুন</a></div>
+    <p class="muted">নম্বর লিখে বোতাম চাপলে নম্বরটি কপি হবে। অ্যাপে পেস্ট করে টাকা পাঠান, তারপর এখানে এসে সেভ করুন। Play Store খুললে সেখানে "Open" চাপুন। ডায়াল: <a href="tel:*247%23">*247#</a> • <a href="tel:*167%23">*167#</a><br>এই অ্যাপে কখনো PIN বা OTP দেবেন না।</p>
+    <label>TrxID (ঐচ্ছিক)<input id="eTrx" value="${esc(e.trxId || "")}"></label></div>
+  <button class="btn" id="save">সেভ করুন</button>${old ? `<button class="btn danger" id="del">মুছুন</button>` : ""}`);
+  const sync = () => {
+    const k = $("eType").value;
+    $("lPerson").hidden = !LOAN.includes(k); $("lCat").hidden = k !== "expense";
+    $("lDue").hidden = !(k === "lent" || k === "borrowed"); $("payBox").hidden = !(k === "lent" || k === "paid_back");
+  };
+  $("eType").onchange = sync; sync();
+  document.querySelectorAll("[data-pkg]").forEach(a => {
+    const pkg = a.dataset.pkg, store_ = "https://play.google.com/store/apps/details?id=" + pkg;
+    a.href = /Android/i.test(navigator.userAgent) ? "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=" + pkg + ";S.browser_fallback_url=" + encodeURIComponent(store_) + ";end" : (pkg.includes("bKash") ? "https://www.bkash.com" : "https://nagad.com.bd");
+    a.onclick = () => { const n = $("eNum").value.trim(); if (/^01[3-9]\d{8}$/.test(n)) navigator.clipboard.writeText(n).catch(() => {}); };
+  });
+  $("copyNum").onclick = () => {
+    const n = $("eNum").value.trim();
+    if (!/^01[3-9]\d{8}$/.test(n)) return toast("১১ সংখ্যার সঠিক নম্বর দিন", true);
+    navigator.clipboard.writeText(n).then(() => toast("নম্বর কপি হয়েছে")).catch(() => toast("কপি হয়নি", true));
+  };
+  const negative = list => people(list).some(p => p.recv < -0.001 || p.pay < -0.001);
+  $("save").onclick = () => {
+    const k = $("eType").value, amount = Number($("eAmt").value), person = LOAN.includes(k) ? $("ePerson").value.trim() : "";
+    if (!(amount > 0)) return toast("সঠিক টাকার পরিমাণ লিখুন", true);
+    if (LOAN.includes(k) && !person) return toast("ব্যক্তির নাম লিখুন", true);
+    const data = {type: k, amount, person, note: $("eNote").value.trim() || person || TYPES[k], date: $("eDate").value || today(), due: $("lDue").hidden ? "" : $("eDue").value, category: k === "expense" ? $("eCat").value : "", trxId: $("payBox").hidden ? (e.trxId || "") : $("eTrx").value.trim(), createdAt: e.createdAt || Date.now()};
+    const next = entries.filter(x => x.id !== e.id).concat(norm(e.id || "new", data));
+    if (negative(next) && !negative(entries)) return toast("এই ব্যক্তির বাকি টাকার চেয়ে ফেরত বেশি হচ্ছে", true);
+    /* অফলাইনেও কাজ করে, তাই সার্ভারের জন্য অপেক্ষা করা হয় না */
+    (old ? entryCol().doc(e.id).set(data) : entryCol().add(data)).catch(fail);
+    close(); toast("সেভ হয়েছে");
+  };
+  if (old) $("del").onclick = () => {
+    if (negative(entries.filter(x => x.id !== e.id)) && !negative(entries)) return toast("আগে এই ব্যক্তির ফেরতের হিসাব মুছুন", true);
+    if (!confirm("এই হিসাবটি মুছে ফেলবেন?")) return;
+    entryCol().doc(e.id).delete().catch(fail); close(); toast("মুছে ফেলা হয়েছে");
+  };
+}
+function peopleList(mode) {
+  const list = people(entries).filter(p => mode === "recv" ? p.recv > 0 : mode === "pay" ? p.pay > 0 : true);
+  open(`<h3>${mode === "recv" ? "কার কাছে পাবেন" : mode === "pay" ? "কাকে দেবেন" : "ব্যক্তির হিসাব"}</h3><input id="pSearch" type="search" placeholder="🔍 নাম খুঁজুন"><div id="pRows">${personRows(list)}</div>`);
+  $("pSearch").oninput = () => $("pRows").innerHTML = personRows(list.filter(p => p.key.includes(keyOf($("pSearch").value))));
+}
+function personView(key) {
+  const p = people(entries).find(x => x.key === key); if (!p) return;
+  const sum = t => p.list.filter(e => e.type === t).reduce((s, e) => s + e.amount, 0);
+  const msg = `আসসালামু আলাইকুম ${p.name}, সুবিধা হলে ${fmt(p.recv)} টাকা ফেরত দিলে উপকার হয়। ধন্যবাদ।`;
+  open(`<h3>${esc(p.name)}</h3><p>মোট ধার দিলাম: <b>${fmt(sum("lent"))}</b><br>ফেরত পেলাম: <b>${fmt(sum("got_back"))}</b><br>মোট ধার নিলাম: <b>${fmt(sum("borrowed"))}</b><br>ফেরত দিলাম: <b>${fmt(sum("paid_back"))}</b></p>
+  <p>বাকি পাবেন: <b class="pos">${fmt(p.recv)}</b> • বাকি দেবেন: <b class="neg">${fmt(p.pay)}</b></p>
+  <div class="row"><button class="btn alt" data-quick="lent" data-name="${esc(p.name)}">আরও দিলাম</button><button class="btn alt" data-quick="borrowed" data-name="${esc(p.name)}">আরও নিলাম</button></div>
+  ${p.recv > 0 ? `<button class="btn" data-quick="got_back" data-name="${esc(p.name)}">ফেরত পেলাম</button><a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">WhatsApp এ মনে করিয়ে দিন</a>` : ""}
+  ${p.pay > 0 ? `<button class="btn" data-quick="paid_back" data-name="${esc(p.name)}">ফেরত দিলাম</button>` : ""}
+  <h3>আলাদা আলাদা হিসাব</h3>${txHtml([...p.list].sort((a, b) => b.date.localeCompare(a.date)))}`);
+}
+/* ছবি ছোট করে প্রোফাইলেই রাখা হয়, তাই আলাদা স্টোরেজ লাগে না */
+async function shrink(file) {
+  const img = await createImageBitmap(file), side = Math.min(img.width, img.height), c = document.createElement("canvas");
+  c.width = c.height = 240;
+  c.getContext("2d").drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 240, 240);
+  return c.toDataURL("image/jpeg", 0.8);
+}
+function profileForm(first) {
+  const f = (id, label, val, type = "text") => `<label>${label}<input id="${id}" type="${type}" value="${esc(val ?? "")}"></label>`;
+  open(`<h3>${first ? "প্রোফাইল তৈরি করুন" : "প্রোফাইল"}</h3>
+  <label>প্রোফাইল ছবি<input id="pPhoto" type="file" accept="image/*"></label>
+  <img id="pPrev" alt="" style="width:90px;height:90px;border-radius:50%;margin-top:8px" hidden>
+  <button class="btn alt" id="pNoPhoto">ছবি সরান</button>
+  ${f("pName", "পুরো নাম *", profile.name || user.displayName)}${f("pMobile", "মোবাইল", profile.mobile || (user.phoneNumber || "").replace("+88", ""), "tel")}
+  ${f("pAddr", "ঠিকানা", profile.address)}${f("pJob", "পেশা", profile.job)}
+  ${f("pSalary", "মাসিক বেতন", profile.salary, "number")}${f("pDay", "বেতনের তারিখ (১-৩১)", profile.salaryDay, "number")}
+  ${f("pBudget", "মাসিক খরচের বাজেট", profile.budget, "number")}
+  <button class="btn" id="pSave">সেভ করুন</button>`);
+  let photo = profile.photo || "";
+  const preview = () => { $("pPrev").hidden = $("pNoPhoto").hidden = !photo; if (photo) $("pPrev").src = photo; };
+  preview();
+  $("pPhoto").onchange = async () => { try { photo = await shrink($("pPhoto").files[0]); preview(); } catch { toast("ছবিটি পড়া যায়নি", true); } };
+  $("pNoPhoto").onclick = () => { photo = ""; $("pPhoto").value = ""; preview(); };
+  $("pSave").onclick = () => {
+    const data = {photo, name: $("pName").value.trim(), mobile: $("pMobile").value.trim(), address: $("pAddr").value.trim(), job: $("pJob").value.trim(), salary: Number($("pSalary").value) || 0, salaryDay: Number($("pDay").value) || 0, budget: Number($("pBudget").value) || 0};
+    if (!data.name) return toast("নাম লিখুন", true);
+    if (data.mobile && !/^01[3-9]\d{8}$/.test(data.mobile)) return toast("১১ সংখ্যার সঠিক মোবাইল নম্বর দিন", true);
+    userDoc().set(data, {merge: true}).catch(fail); close(); toast("প্রোফাইল সেভ হয়েছে");
+  };
+}
+
+/* ---------- ক্লিক ---------- */
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if (ev.target === $("modal")) return close();
+  if (!b) return;
+  const d = b.dataset;
+  if ("close" in d) close();
+  else if (d.add) entryForm(d.add);
+  else if (d.id) entryForm(null, entries.find(e => e.id === d.id));
+  else if (d.people) peopleList(d.people);
+  else if (d.person) personView(d.person);
+  else if (d.quick) entryForm(d.quick, null, d.name);
+  else if (d.tab || d.go) {
+    const to = d.tab || d.go;
+    for (const t of ["home", "tx", "report", "more"]) $("v-" + t).hidden = t !== to;
+    document.querySelectorAll("nav button").forEach(n => n.classList.toggle("on", n.dataset.tab === to));
+    scrollTo(0, 0);
+  }
+  else if ("saving" in d) $("mSaving").click();
+});
+$("homeSearch").oninput = () => render();
+for (const [id, v] of [["byDate", false], ["byPerson", true]]) $(id).onclick = () => { byPerson = v; $("byDate").classList.toggle("on", !v); $("byPerson").classList.toggle("on", v); render(); };
+
+let expr = "";
+function calculate(x) {
+  const parts = x.match(/\d*\.?\d+%?|[+\-×÷]/g) || [];
+  const num = t => t.endsWith("%") ? parseFloat(t) / 100 : parseFloat(t);
+  const sums = []; let sign = 1, term = null, op = null;
+  for (const t of parts) {
+    if (t === "×" || t === "÷") op = t;
+    else if (t === "+" || t === "-") { if (term !== null) sums.push(sign * term); term = null; sign = t === "-" ? -1 : 1; op = null; }
+    else { const n = num(t); term = term === null || !op ? n : op === "×" ? term * n : term / n; op = null; }
+  }
+  if (term !== null) sums.push(sign * term);
+  return Math.round(sums.reduce((a, b) => a + b, 0) * 1e6) / 1e6;
+}
+for (const k of ["C", "⌫", "%", "÷", "7", "8", "9", "×", "4", "5", "6", "-", "1", "2", "3", "+", "00", "0", ".", "="]) {
+  const b = document.createElement("button"); b.textContent = k;
+  if ("÷×-+".includes(k)) b.className = "op"; if (k === "=") b.className = "eq";
+  b.onclick = () => {
+    if (k === "C") expr = "";
+    else if (k === "⌫") expr = expr.slice(0, -1);
+    else if (k === "=") { const r = calculate(expr); expr = Number.isFinite(r) ? String(r) : ""; if (!Number.isFinite(r)) toast("শূন্য দিয়ে ভাগ হয় না", true); }
+    else if ("÷×-+".includes(k)) { if (expr) expr = expr.replace(/[+\-×÷]$/, "") + k; }
+    else if (k === ".") { if (!/\.\d*$/.test(expr)) expr += /\d$/.test(expr) ? "." : "0."; }
+    else if (k === "%") { if (/\d$/.test(expr)) expr += "%"; }
+    else if (!expr.endsWith("%")) expr += k;
+    $("calcView").value = expr || "0";
+  };
+  $("keys").append(b);
+}
+$("calcUse").onclick = () => {
+  const r = calculate(expr);
+  if (!(r > 0) || !Number.isFinite(r)) return toast("আগে হিসাব করুন", true);
+  entryForm("expense"); $("eAmt").value = Math.round(r * 100) / 100;
+};
+$("mReset").onclick = () => {
+  open(`<h3 class="neg">⚠️ সব হিসাব মুছে ফেলবেন?</h3><p>মোট ${entries.length} টি হিসাব ও সঞ্চয়ের লক্ষ্য মুছে যাবে। প্রোফাইল থাকবে। মুছলে আর ফেরত আসবে না।</p>
+  <button class="btn alt" id="rBackup">⬇️ আগে ব্যাকআপ নিন</button><label>নিশ্চিত করতে DELETE লিখুন<input id="rText" autocomplete="off"></label><button class="btn danger" id="rGo">সব মুছুন</button>`);
+  $("rBackup").onclick = () => $("mBackup").click();
+  $("rGo").onclick = () => {
+    if ($("rText").value.trim().toUpperCase() !== "DELETE") return toast("DELETE লিখুন", true);
+    for (const e of [...entries]) entryCol().doc(e.id).delete().catch(fail);
+    userDoc().set({goal: 0}, {merge: true}).catch(fail);
+    close(); toast("সব হিসাব মুছে ফেলা হয়েছে");
+  };
+};
+$("search").oninput = $("filter").onchange = $("fMonth").onchange = () => render();
+$("rMonth").value = today().slice(0, 7); $("rMonth").onchange = renderReport;
+$("eye").onclick = () => { hidden = !hidden; render(); };
+$("profilePill").onclick = $("mProfile").onclick = () => profileForm();
+$("bell").onclick = () => { const r = reminders(); open(`<h3>🔔 নোটিফিকেশন</h3>` + (r.length ? r.map(x => `<div class="item">${esc(x.text)}</div>`).join("") : `<p class="muted">নতুন কিছু নেই।</p>`)); };
+const setTheme = t => { document.documentElement.dataset.theme = t; store.set("nh_theme", t); };
+setTheme(store.get("nh_theme") || "dark");
+$("mTheme").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+$("pdf").onclick = () => print();
+$("share").onclick = () => {
+  const text = "Nissho Hishabghor রিপোর্ট " + $("rMonth").value + "\n" + $("report").innerText;
+  navigator.share ? navigator.share({text}).catch(() => {}) : navigator.clipboard.writeText(text).then(() => toast("রিপোর্ট কপি হয়েছে"));
+};
+$("mSaving").onclick = () => {
+  const s = totals(entries).saving, g = profile.goal || 0;
+  open(`<h3>🏦 সঞ্চয়</h3><p>জমা: <b>${fmt(s)}</b>${g ? " / " + fmt(g) + " (" + Math.round(s / g * 100) + "%)" : ""}</p><div class="bar"><i style="width:${g ? Math.min(100, s / g * 100) : 0}%"></i></div>
+  <label>লক্ষ্য<input id="goal" type="number" value="${g || ""}"></label><button class="btn" id="goalSave">লক্ষ্য সেভ</button><button class="btn alt" data-add="saving">সঞ্চয় যোগ</button>`);
+  $("goalSave").onclick = () => { userDoc().set({goal: Number($("goal").value) || 0}, {merge: true}).catch(fail); close(); toast("সেভ হয়েছে"); };
+};
+$("mNotif").onclick = async () => {
+  if (!("Notification" in window)) return toast("এই ব্রাউজারে নোটিফিকেশন নেই", true);
+  if (store.get("nh_notif") === "1") { store.set("nh_notif", "0"); return toast("নোটিফিকেশন বন্ধ"); }
+  if (await Notification.requestPermission() !== "granted") return toast("অনুমতি দেওয়া হয়নি", true);
+  store.set("nh_notif", "1"); toast("চালু হয়েছে। অ্যাপ খুললে রিমাইন্ডার আসবে");
+};
+async function hash(s) { const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(user.uid + s)); return [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, "0")).join(""); }
+const pinKey = () => "nh_pin_" + user.uid;
+$("mPin").onclick = async () => {
+  if (store.get(pinKey())) { if (confirm("PIN লক বন্ধ করবেন?")) { store.set(pinKey(), null); toast("PIN বন্ধ"); } return; }
+  const p = prompt("৪ সংখ্যার নতুন PIN (bKash PIN দেবেন না)");
+  if (p === null) return;
+  if (!/^\d{4}$/.test(p)) return toast("৪ সংখ্যা দিন", true);
+  store.set(pinKey(), await hash(p)); toast("PIN চালু হয়েছে");
+};
+async function lock() {
+  const saved = store.get(pinKey()); if (!saved) return true;
+  const p = prompt("অ্যাপের PIN দিন");
+  return p !== null && await hash(p) === saved;
+}
+$("mBackup").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({entries, profile})], {type: "application/json"}));
+  a.download = "nissho-backup-" + today() + ".json"; a.click(); URL.revokeObjectURL(a.href);
+};
+$("mRestore").onclick = () => $("file").click();
+$("file").onchange = async () => {
+  try {
+    const data = JSON.parse(await $("file").files[0].text());
+    const list = data.entries.filter(e => TYPES[e.type] && e.amount > 0 && /^[\w-]+$/.test(e.id));
+    if (!confirm(list.length + " টি হিসাব ফিরিয়ে আনবেন?")) return;
+    for (const {id, ...e} of list) entryCol().doc(id).set(e).catch(fail);
+    toast("ফিরিয়ে আনা হয়েছে");
+  } catch { toast("ফাইলটি পড়া যায়নি", true); }
+  $("file").value = "";
+};
+$("mHelp").onclick = () => open(`<h3>❓ সাহায্য</h3><p><b>পাওনা:</b> অন্যের কাছে আপনার টাকা।<br><b>দেনা:</b> আপনি যা ফেরত দেবেন।<br><b>হাতে আছে:</b> আয়, খরচ ও ধারের পরে বাকি টাকা।<br><b>সঞ্চয়:</b> হাতের টাকার যে অংশ আলাদা রেখেছেন।</p><p>কোনো হিসাব বদলাতে সেটির উপর চাপ দিন। ফোনে অ্যাপের মতো রাখতে ব্রাউজার মেনু থেকে "Add to Home screen" দিন।</p>`);
+
+/* ---------- লগইন ---------- */
+const needMail = () => { const e = $("email").value.trim(), p = $("pass").value; if (!e || p.length < 6) { toast("ইমেইল ও ৬ অক্ষরের পাসওয়ার্ড দিন", true); return null; } return [e, p]; };
+$("login").onclick = () => { const c = needMail(); if (c) auth.signInWithEmailAndPassword(...c).catch(fail); };
+$("signup").onclick = () => { const c = needMail(); if (c) auth.createUserWithEmailAndPassword(...c).catch(fail); };
+$("forgot").onclick = () => { const e = $("email").value.trim(); if (!e) return toast("আগে ইমেইল লিখুন", true); auth.sendPasswordResetEmail(e).then(() => toast("রিসেট লিংক ইমেইলে পাঠানো হয়েছে")).catch(fail); };
+$("google").onclick = () => auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(fail);
+let confirmation, verifier;
+$("otpSend").onclick = () => {
+  const n = $("phone").value.trim();
+  if (!/^01[3-9]\d{8}$/.test(n)) return toast("১১ সংখ্যার সঠিক নম্বর দিন", true);
+  verifier ||= new firebase.auth.RecaptchaVerifier("captcha", {size: "invisible"});
+  $("otpSend").disabled = true;
+  auth.signInWithPhoneNumber("+88" + n, verifier).then(c => {
+    confirmation = c; $("otpBox").hidden = false; toast("OTP পাঠানো হয়েছে");
+    let s = 60; const i = setInterval(() => { $("otpSend").textContent = --s > 0 ? "আবার পাঠান (" + s + ")" : "আবার পাঠান"; if (s <= 0) { clearInterval(i); $("otpSend").disabled = false; } }, 1000);
+  }).catch(e => { $("otpSend").disabled = false; fail(e); });
+};
+$("otpVerify").onclick = () => confirmation?.confirm($("otp").value.trim()).catch(fail);
+$("logout").onclick = () => auth.signOut();
+
+auth.onAuthStateChanged(async u => {
+  unsubs.forEach(f => f()); unsubs = []; user = u; entries = []; profile = {}; close();
+  setTimeout(() => $("splash").hidden = true, Math.max(0, 1200 - performance.now()));
+  if (!u) { $("app").hidden = true; $("auth").hidden = false; return; }
+  if (!await lock()) { toast("ভুল PIN", true); return auth.signOut(); }
+  $("auth").hidden = true; $("app").hidden = false;
+  let asked = false;
+  unsubs.push(userDoc().onSnapshot(s => {
+    profile = s.data() || {}; render();
+    if (!asked && !profile.name && !s.metadata?.fromCache) { asked = true; profileForm(true); }
+  }, fail));
+  unsubs.push(entryCol().onSnapshot(s => { entries = []; s.forEach(d => entries.push(norm(d.id, d.data()))); render(); }, fail));
+});
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
