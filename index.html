@@ -103,6 +103,10 @@ nav{background:var(--nav)}nav button{color:var(--text)}nav button .ic{display:bl
 .load{position:absolute;bottom:8%;color:#fff;font-weight:700}
 @keyframes sp{to{transform:rotate(360deg)}}
 .hero{text-align:center;background:#FBF5EA;margin:0 12px;padding:16px 10px 18px;border-radius:22px}.hero .art{display:block;margin:0 auto}
+.hlogo{width:50px;height:50px;border-radius:13px;border:1.5px solid var(--gold);flex-shrink:0}
+.brand{min-width:0}.hname{font-size:17px;font-weight:900;color:#fff;white-space:nowrap}.hname em{font-style:normal;color:var(--gold)}
+.slogan{display:inline-block;margin-top:3px;padding:2px 9px;border-radius:8px;background:#FBF5EA;color:#0B1F4D;font-size:12px;font-weight:800;white-space:nowrap}
+@media (max-width:350px){.hname{font-size:14px}.slogan{font-size:10px}}
 .apps a{color:#fff}.bk{background:#D6246C}.ng{background:#E4581E}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -141,8 +145,8 @@ nav{background:var(--nav)}nav button{color:var(--text)}nav button .ic{display:bl
 <div id="app" hidden>
   <header>
     <div class="top">
-      <button class="ibtn" data-go="more" aria-label="মেনু"><svg class="ic " aria-hidden="true"><use href="#i-menu"/></svg></button>
-      <div class="brand"><div><b>NISSHO</b><span>HISHABGHOR</span></div></div>
+      <img class="hlogo" src="icon-192.png" alt="Nissho Hishabghor">
+      <div class="brand"><div><div class="hname">NISSHO <em>HISHABGHOR</em></div><div class="slogan">আপনার অর্থ, আপনার হিসাব।</div></div></div>
       <button class="ibtn" id="bell" aria-label="নোটিফিকেশন"><svg class="ic " aria-hidden="true"><use href="#i-bell"/></svg><span class="badge" id="bellCount" hidden></span></button>
     </div>
   </header>
