@@ -108,14 +108,18 @@ nav{background:var(--nav)}nav button{color:var(--text)}nav button .ic{display:bl
 .hname{font-size:clamp(12px,3.9vw,17px);font-weight:900;color:#fff;text-align:center;line-height:1.15}.hname em{font-style:normal;color:var(--gold);display:block}
 .slogan{padding:3px 6px;border-radius:8px;background:#FBF5EA;color:#0B1F4D;font-size:clamp(8.5px,2.7vw,12px);font-weight:800;white-space:nowrap}
 .top .ibtn{width:32px;flex-shrink:0}
-.apps a{color:#fff}.bk{background:#D6246C}.ng{background:#E4581E}
+.apps a{color:#fff}
+.quick .q5{background:linear-gradient(160deg,#4B2A7A,#2C1850);color:#fff}[data-theme=light] .quick .q5{background:#EBDFFB;color:#0B1F4D}
+.quick .q4{grid-column:1/-1;width:calc(50% - 4px);justify-self:center}
+.check{display:flex;gap:8px;align-items:flex-start;color:var(--text);font-size:13px}.check input{width:20px;height:20px;margin:0;flex-shrink:0}
+.warn{border:1px solid var(--gold);border-radius:12px;padding:10px;margin-top:10px}.bk{background:#D6246C}.ng{background:#E4581E}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3.5h16L18 13V9a6 6 0 0 0-6-6zM10 19.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5" fill="currentColor"/><path d="M3.5 21c0-5 4-7.5 8.5-7.5s8.5 2.500 8.500 7.5z" fill="currentColor"/></symbol><symbol id="i-bag" viewBox="0 0 24 24"><path d="M8.500 3h7L13.500 7h-3z" fill="#1E9E55"/><path d="M10.500 7h3c4 2 7 6.500 7 10 0 3-2.500 4.500-8.500 4.500S3.500 20 3.500 17c0-3.500 3-8 7-10z" fill="#27B765"/><text x="12" y="18.500" font-size="10" font-weight="bold" text-anchor="middle" fill="#fff">$</text></symbol><symbol id="i-shake" viewBox="0 0 24 24"><path d="M1 7l4-2 4 8-4 2z" fill="#B3121F"/><path d="M23 7l-4-2-4 8 4 2z" fill="#B3121F"/><path d="M6 7l4-1 3 1 5-.5 1 7-5 5c-1 1-2 .3-2.500 0-.8.8-2 .5-2.500-.3-.8.3-1.800-.2-2-1-1 0-1.800-.7-1.500-1.700L5 14z" fill="#E5323F"/><path d="M13 7l-4 4c.5 1.500 2.500 1.500 4-.5l5 4.500" fill="none" stroke="#8E0E18" stroke-width="1.2" stroke-linecap="round"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.500 1L4 14h6l-1.500 9L19 9.500h-6.500z" fill="#FDBA12"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 2l9 10h-5.500v10h-7V12H3z" fill="#1DB954"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 22L3 12h5.500V2h7v10H21z" fill="#EE2B37"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><rect x="4" y="3" width="14" height="6" rx="1.500" fill="#4C8DF0"/><rect x="2" y="6" width="20" height="15" rx="3" fill="#1558C9"/><rect x="14" y="11" width="9" height="6" rx="2" fill="#7FB2FF"/><circle cx="17" cy="14" r="1.300" fill="#fff"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 2h14v20l-2.300-1.600L14.400 22 12 20.400 9.600 22l-2.300-1.600L5 22z" fill="#F4821F"/><path d="M8.500 7h7M8.500 11h7M8.500 15h5" stroke="#fff" stroke-width="1.800" stroke-linecap="round"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><g fill="#2767D9"><rect x="3" y="3" width="8" height="8" rx="1.500"/><rect x="13" y="3" width="8" height="8" rx="1.500"/><rect x="3" y="13" width="8" height="8" rx="1.500"/><rect x="13" y="13" width="8" height="8" rx="1.500"/></g></symbol><symbol id="i-people" viewBox="0 0 24 24"><g fill="#22B35C"><circle cx="9" cy="7" r="4"/><path d="M1.500 20c0-9 15-9 15 0z"/><circle cx="17.500" cy="9" r="3"/><path d="M16 14c5-.5 7 2 7 6h-5c0-2.500-.5-4.500-2-6z"/></g></symbol><symbol id="i-pot" viewBox="0 0 24 24"><path d="M6 7h12c3 3 3 9 0 13-1 1.500-11 1.500-12 0-3-4-3-10 0-13z" fill="#F2B01E"/><rect x="5" y="3" width="14" height="3.500" rx="1.500" fill="#C98A0B"/></symbol><symbol id="i-bars" viewBox="0 0 24 24"><g fill="#3B82F6"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="4" width="4" height="17" rx="1"/><rect x="17" y="9" width="4" height="12" rx="1"/></g></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="none" stroke="#3B82F6" stroke-width="4"/><circle cx="12" cy="12" r="9.800" fill="none" stroke="#3B82F6" stroke-width="3" stroke-dasharray="3.6 4.1"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M12 2L1.500 11H4v10.500h6V15h4v6.500h6V11h2.500z" fill="currentColor"/></symbol><symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21v-8h3v8M10.500 21V6h3v15M16 21V10h3v11"/></g></symbol><symbol id="i-dots" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="4" r="2.500"/><circle cx="12" cy="12" r="2.500"/><circle cx="12" cy="20" r="2.500"/></g></symbol><symbol id="i-trend" viewBox="0 0 80 56"><g fill="#25C26A"><rect x="6" y="40" width="12" height="12"/><rect x="24" y="32" width="12" height="20"/><rect x="42" y="24" width="12" height="28"/><rect x="60" y="14" width="12" height="38"/></g><path d="M4 32L24 20l12 5L64 6M52 4h13v12" fill="none" stroke="#3BE083" stroke-width="4" stroke-linecap="round"/></symbol><symbol id="i-art" viewBox="0 0 210 170"><path d="M40 82V62L104 14l26 20V22h16v24l24 18-8 10-54-40-52 40z" fill="#0B1F4D"/><path d="M46 70h12v52H46z" fill="#0B1F4D"/><g fill="#D99A1E"><path d="M88 58h13v13H88zM105 58h13v13h-13zM88 75h13v13H88zM105 75h13v13h-13z"/></g><path d="M18 134C80 126 130 100 178 62l-7-6 29-8-8 29-6-8C140 112 82 140 18 134z" fill="#1E8A55"/><path d="M18 134C80 122 130 96 178 62l-7-6 29-8-8 29-6-8C150 96 100 126 18 134z" fill="#E5A824"/><g fill="#F2B72F" stroke="#A96F0B" stroke-width="2"><path d="M122 134h32v12a16 6 0 0 1-32 0z"/><ellipse cx="138" cy="134" rx="16" ry="6"/><path d="M160 100h32v46a16 6 0 0 1-32 0z"/><ellipse cx="176" cy="100" rx="16" ry="6"/><path d="M160 112a16 6 0 0 0 32 0M160 124a16 6 0 0 0 32 0M160 136a16 6 0 0 0 32 0" fill="none"/></g></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="i-shop" viewBox="0 0 24 24"><path d="M3 3h18l2 6H1z" fill="#A66BF0"/><path d="M3 10h18v11H3z" fill="#7C3FD1"/><path d="M9 13h6v8H9z" fill="#fff"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3.5h16L18 13V9a6 6 0 0 0-6-6zM10 19.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5" fill="currentColor"/><path d="M3.5 21c0-5 4-7.5 8.5-7.5s8.5 2.500 8.500 7.5z" fill="currentColor"/></symbol><symbol id="i-bag" viewBox="0 0 24 24"><path d="M8.500 3h7L13.500 7h-3z" fill="#1E9E55"/><path d="M10.500 7h3c4 2 7 6.500 7 10 0 3-2.500 4.500-8.500 4.500S3.500 20 3.500 17c0-3.500 3-8 7-10z" fill="#27B765"/><text x="12" y="18.500" font-size="10" font-weight="bold" text-anchor="middle" fill="#fff">$</text></symbol><symbol id="i-shake" viewBox="0 0 24 24"><path d="M1 7l4-2 4 8-4 2z" fill="#B3121F"/><path d="M23 7l-4-2-4 8 4 2z" fill="#B3121F"/><path d="M6 7l4-1 3 1 5-.5 1 7-5 5c-1 1-2 .3-2.500 0-.8.8-2 .5-2.500-.3-.8.3-1.800-.2-2-1-1 0-1.800-.7-1.500-1.700L5 14z" fill="#E5323F"/><path d="M13 7l-4 4c.5 1.500 2.500 1.500 4-.5l5 4.500" fill="none" stroke="#8E0E18" stroke-width="1.2" stroke-linecap="round"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.500 1L4 14h6l-1.500 9L19 9.500h-6.500z" fill="#FDBA12"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 2l9 10h-5.500v10h-7V12H3z" fill="#1DB954"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 22L3 12h5.500V2h7v10H21z" fill="#EE2B37"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><rect x="4" y="3" width="14" height="6" rx="1.500" fill="#4C8DF0"/><rect x="2" y="6" width="20" height="15" rx="3" fill="#1558C9"/><rect x="14" y="11" width="9" height="6" rx="2" fill="#7FB2FF"/><circle cx="17" cy="14" r="1.300" fill="#fff"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 2h14v20l-2.300-1.600L14.400 22 12 20.400 9.600 22l-2.300-1.600L5 22z" fill="#F4821F"/><path d="M8.500 7h7M8.500 11h7M8.500 15h5" stroke="#fff" stroke-width="1.800" stroke-linecap="round"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><g fill="#2767D9"><rect x="3" y="3" width="8" height="8" rx="1.500"/><rect x="13" y="3" width="8" height="8" rx="1.500"/><rect x="3" y="13" width="8" height="8" rx="1.500"/><rect x="13" y="13" width="8" height="8" rx="1.500"/></g></symbol><symbol id="i-people" viewBox="0 0 24 24"><g fill="#22B35C"><circle cx="9" cy="7" r="4"/><path d="M1.500 20c0-9 15-9 15 0z"/><circle cx="17.500" cy="9" r="3"/><path d="M16 14c5-.5 7 2 7 6h-5c0-2.500-.5-4.500-2-6z"/></g></symbol><symbol id="i-pot" viewBox="0 0 24 24"><path d="M6 7h12c3 3 3 9 0 13-1 1.500-11 1.500-12 0-3-4-3-10 0-13z" fill="#F2B01E"/><rect x="5" y="3" width="14" height="3.500" rx="1.500" fill="#C98A0B"/></symbol><symbol id="i-bars" viewBox="0 0 24 24"><g fill="#3B82F6"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="4" width="4" height="17" rx="1"/><rect x="17" y="9" width="4" height="12" rx="1"/></g></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="none" stroke="#3B82F6" stroke-width="4"/><circle cx="12" cy="12" r="9.800" fill="none" stroke="#3B82F6" stroke-width="3" stroke-dasharray="3.6 4.1"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M12 2L1.500 11H4v10.500h6V15h4v6.500h6V11h2.500z" fill="currentColor"/></symbol><symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21v-8h3v8M10.500 21V6h3v15M16 21V10h3v11"/></g></symbol><symbol id="i-dots" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="4" r="2.500"/><circle cx="12" cy="12" r="2.500"/><circle cx="12" cy="20" r="2.500"/></g></symbol><symbol id="i-trend" viewBox="0 0 80 56"><g fill="#25C26A"><rect x="6" y="40" width="12" height="12"/><rect x="24" y="32" width="12" height="20"/><rect x="42" y="24" width="12" height="28"/><rect x="60" y="14" width="12" height="38"/></g><path d="M4 32L24 20l12 5L64 6M52 4h13v12" fill="none" stroke="#3BE083" stroke-width="4" stroke-linecap="round"/></symbol><symbol id="i-art" viewBox="0 0 210 170"><path d="M40 82V62L104 14l26 20V22h16v24l24 18-8 10-54-40-52 40z" fill="#0B1F4D"/><path d="M46 70h12v52H46z" fill="#0B1F4D"/><g fill="#D99A1E"><path d="M88 58h13v13H88zM105 58h13v13h-13zM88 75h13v13H88zM105 75h13v13h-13z"/></g><path d="M18 134C80 126 130 100 178 62l-7-6 29-8-8 29-6-8C140 112 82 140 18 134z" fill="#1E8A55"/><path d="M18 134C80 122 130 96 178 62l-7-6 29-8-8 29-6-8C150 96 100 126 18 134z" fill="#E5A824"/><g fill="#F2B72F" stroke="#A96F0B" stroke-width="2"><path d="M122 134h32v12a16 6 0 0 1-32 0z"/><ellipse cx="138" cy="134" rx="16" ry="6"/><path d="M160 100h32v46a16 6 0 0 1-32 0z"/><ellipse cx="176" cy="100" rx="16" ry="6"/><path d="M160 112a16 6 0 0 0 32 0M160 124a16 6 0 0 0 32 0M160 136a16 6 0 0 0 32 0" fill="none"/></g></symbol></svg>
 <div class="splash" id="splash"><svg class="art" aria-hidden="true"><use href="#i-art"/></svg><div class="title">NISSHO<b>HISHABGHOR</b></div><div class="tagline">আপনার অর্থ, আপনার হিসাব।</div><div class="swoosh"></div>
 <svg class="waves" viewBox="0 0 400 200" preserveAspectRatio="none"><path d="M0 70C90 0 170 100 260 70S360 10 400 20V200H0z" fill="#E5A824"/><path d="M0 85C90 20 170 115 260 88S360 35 400 42V200H0z" fill="#0B2A63"/><path d="M0 140C110 90 220 170 400 100V200H0z" fill="#071A40"/></svg>
 <div class="spin"></div><div class="load">Loading...</div></div>
@@ -124,14 +128,17 @@ nav{background:var(--nav)}nav button{color:var(--text)}nav button .ic{display:bl
 <div class="auth" id="auth" hidden>
   <div class="hero"><svg class="art" aria-hidden="true"><use href="#i-art"/></svg><div class="title">NISSHO<b>HISHABGHOR</b></div><div class="tagline">আপনার অর্থ, আপনার হিসাব।</div><div class="swoosh"></div></div>
   <div class="card">
-    <h3>মোবাইল নম্বর দিয়ে লগইন</h3>
-    <input id="phone" type="tel" maxlength="11" placeholder="01XXXXXXXXX">
-    <button class="btn" id="otpSend">OTP পাঠান</button>
-    <div id="otpBox" hidden>
-      <input id="otp" type="tel" maxlength="6" placeholder="৬ সংখ্যার OTP">
-      <button class="btn" id="otpVerify">যাচাই করুন</button>
+    <h3>মোবাইল নম্বর দিয়ে (ফ্রি)</h3>
+    <input id="phone" type="tel" maxlength="11" placeholder="01XXXXXXXXX" autocomplete="username">
+    <input id="mPass" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)">
+    <div id="regBox" hidden>
+      <input id="mPass2" type="password" placeholder="পাসওয়ার্ডটি আবার লিখুন">
+      <div class="warn">⚠️ <b>পাসওয়ার্ডটি লিখে রাখুন।</b> ভুলে গেলে আপনার আগের হিসাব আর ফিরে পাবেন না।
+        <label class="check"><input type="checkbox" id="agree"> আমি বুঝেছি এবং পাসওয়ার্ড লিখে রেখেছি</label></div>
     </div>
-    <div id="captcha"></div>
+    <label class="check"><input type="checkbox" id="showPass"> 👁 পাসওয়ার্ড দেখুন</label>
+    <button class="btn" id="mLogin">লগইন</button>
+    <button class="btn alt" id="mSignup">নতুন অ্যাকাউন্ট খুলুন</button>
   </div>
   <div class="card">
     <h3>Google বা ইমেইল</h3>
@@ -141,6 +148,7 @@ nav{background:var(--nav)}nav button{color:var(--text)}nav button .ic{display:bl
     <div class="row"><button class="btn" id="login">লগইন</button><button class="btn alt" id="signup">নতুন অ্যাকাউন্ট</button></div>
     <button class="btn alt" id="forgot">পাসওয়ার্ড ভুলে গেছি</button>
   </div>
+  <div class="card"><button class="btn alt" id="privacy1">🔐 প্রাইভেসি পলিসি</button><button class="btn alt" data-feedback>💬 সাহায্য / মতামত (WhatsApp)</button></div>
 </div>
 
 <div id="app" hidden>
@@ -165,7 +173,7 @@ nav{background:var(--nav)}nav button{color:var(--text)}nav button .ic{display:bl
     <div class="card"><h3><svg class="ic " aria-hidden="true"><use href="#i-bolt"/></svg>দ্রুত হিসাব যোগ করুন</h3>
       <div class="quick">
         <button class="q1" data-add="lent"><svg class="ic " aria-hidden="true"><use href="#i-up"/></svg>টাকা ধার দিলাম</button><button class="q2" data-add="borrowed"><svg class="ic " aria-hidden="true"><use href="#i-down"/></svg>টাকা ধার নিলাম</button>
-        <button class="q3" data-add="salary"><svg class="ic " aria-hidden="true"><use href="#i-wallet"/></svg>বেতন যোগ</button><button class="q4" data-add="expense"><svg class="ic " aria-hidden="true"><use href="#i-receipt"/></svg>খরচ যোগ</button>
+        <button class="q3" data-add="salary"><svg class="ic " aria-hidden="true"><use href="#i-wallet"/></svg>বেতন যোগ</button><button class="q5" data-add="shop"><svg class="ic" aria-hidden="true"><use href="#i-shop"/></svg>দোকান বাকী</button><button class="q4" data-add="expense"><svg class="ic " aria-hidden="true"><use href="#i-receipt"/></svg>খরচ যোগ</button>
       </div>
     </div>
     <div class="card"><h3><svg class="ic " aria-hidden="true"><use href="#i-grid"/></svg>অন্যান্য বিভাগ</h3>
@@ -186,7 +194,7 @@ nav{background:var(--nav)}nav button{color:var(--text)}nav button .ic{display:bl
     <div class="card">
       <input id="search" type="search" placeholder="🔍 নাম বা বিবরণ খুঁজুন">
       <div class="row seg"><button class="btn alt on" id="byDate">তারিখ অনুযায়ী</button><button class="btn alt" id="byPerson">ব্যক্তি অনুযায়ী</button></div>
-      <div class="row"><select id="filter"><option value="">সব</option><option value="loan">ধার</option><option value="salary">আয়</option><option value="expense">খরচ</option><option value="saving">সঞ্চয়</option></select><input id="fMonth" type="month" aria-label="মাস"></div>
+      <div class="row"><select id="filter"><option value="">সব</option><option value="loan">ধার ও বাকী</option><option value="shop">দোকান বাকী</option><option value="salary">আয়</option><option value="expense">খরচ</option><option value="saving">সঞ্চয়</option></select><input id="fMonth" type="month" aria-label="মাস"></div>
       <div id="allTx"></div>
       <button class="btn" data-add="expense">+ নতুন হিসাব</button>
     </div>
@@ -210,6 +218,9 @@ nav{background:var(--nav)}nav button{color:var(--text)}nav button .ic{display:bl
       <button class="item" id="mRestore">⬆️ ব্যাকআপ ফিরিয়ে আনুন</button>
       <button class="item neg" id="mReset">🗑️ সব হিসাব মুছে ফেলুন (রিসেট)</button>
       <button class="item" id="mHelp">❓ সাহায্য</button>
+      <button class="item" data-feedback>💬 মতামত পাঠান</button>
+      <button class="item" id="mPrivacy">🔐 প্রাইভেসি পলিসি</button>
+      <button class="item neg" id="mDelete">❌ অ্যাকাউন্ট ডিলিট</button>
       <button class="item" id="logout">🚪 লগআউট</button>
       <input type="file" id="file" accept=".json,application/json" hidden>
     </div>
@@ -239,9 +250,9 @@ const ymd = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0
 const today = () => ymd(new Date());
 const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
 
-const TYPES = {lent:"ধার দিলাম", borrowed:"ধার নিলাম", got_back:"ফেরত পেলাম", paid_back:"ফেরত দিলাম", salary:"বেতন / আয়", expense:"খরচ", saving:"সঞ্চয়"};
+const TYPES = {lent:"ধার দিলাম", borrowed:"ধার নিলাম", got_back:"ফেরত পেলাম", paid_back:"ফেরত দিলাম", shop:"দোকান বাকী", shop_paid:"দোকান বাকী শোধ", unsave:"সঞ্চয় থেকে তোলা", salary:"বেতন / আয়", expense:"খরচ", saving:"সঞ্চয়"};
 const ALIAS = {give_credit:"lent", due_in:"lent", take_credit:"borrowed", due_out:"borrowed", cash_in:"salary", income:"salary", cash_out:"expense"};
-const LOAN = ["lent", "borrowed", "got_back", "paid_back"];
+const LOAN = ["lent", "borrowed", "got_back", "paid_back", "shop", "shop_paid"];
 const CATS = ["বাজার", "যাতায়াত", "বাসা ভাড়া", "বিল", "চিকিৎসা", "শিক্ষা", "অন্যান্য"];
 
 let user = null, entries = [], profile = {}, unsubs = [], hidden = false;
@@ -250,7 +261,16 @@ function toast(msg, err) {
   const t = $("toast"); t.textContent = msg; t.className = err ? "err" : ""; t.hidden = false;
   clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 3000);
 }
-const fail = e => toast("সমস্যা: " + e.message, true);
+const ERRORS = {
+  "auth/wrong-password": "পাসওয়ার্ড ভুল হয়েছে", "auth/invalid-credential": "নম্বর/ইমেইল অথবা পাসওয়ার্ড ভুল", "auth/invalid-login-credentials": "নম্বর/ইমেইল অথবা পাসওয়ার্ড ভুল",
+  "auth/user-not-found": "এই অ্যাকাউন্ট পাওয়া যায়নি", "auth/email-already-in-use": "এই নম্বর/ইমেইলে আগেই অ্যাকাউন্ট আছে, লগইন করুন", "auth/invalid-email": "ইমেইলটি সঠিক নয়",
+  "auth/weak-password": "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন", "auth/too-many-requests": "অনেকবার চেষ্টা হয়েছে, কিছুক্ষণ পরে আবার করুন", "auth/network-request-failed": "ইন্টারনেট সংযোগ দেখুন",
+  "auth/popup-closed-by-user": "Google লগইন বাতিল হয়েছে", "auth/popup-blocked": "ব্রাউজারে পপ-আপ অনুমতি দিন", "auth/requires-recent-login": "আবার লগইন করে চেষ্টা করুন",
+  "auth/user-mismatch": "যে অ্যাকাউন্টে আছেন সেটিই বেছে নিন", "permission-denied": "অনুমতি নেই, আবার লগইন করুন", "unavailable": "ইন্টারনেট সংযোগ দেখুন"
+};
+const fail = e => toast(ERRORS[e.code] || "কিছু একটা সমস্যা হয়েছে, আবার চেষ্টা করুন", true);
+const PHONE_MAIL = "@phone.nissho-hisabghor.firebaseapp.com";
+const phoneOf = () => user?.email?.endsWith(PHONE_MAIL) ? user.email.split("@")[0] : "";
 const userDoc = () => db.collection("users").doc(user.uid);
 const entryCol = () => userDoc().collection("entries");
 
@@ -270,6 +290,9 @@ function totals(list) {
     else if (e.type === "salary") { t.income += a; t.cash += a; }
     else if (e.type === "expense") { t.expense += a; t.cash -= a; }
     else if (e.type === "saving") t.saving += a;
+    else if (e.type === "unsave") t.saving -= a;
+    else if (e.type === "shop") { t.pay += a; t.expense += a; }
+    else if (e.type === "shop_paid") { t.pay -= a; t.cash -= a; }
   }
   t.net = t.cash + t.recv - t.pay;
   return t;
@@ -287,7 +310,7 @@ let byPerson = false;
 function reminders() {
   const out = [], soon = ymd(new Date(Date.now() + 7 * 864e5));
   for (const p of people(entries)) {
-    for (const [loan, back] of [["lent", "got_back"], ["borrowed", "paid_back"]]) {
+    for (const [loan, back] of [["lent", "got_back"], ["borrowed", "paid_back"], ["shop", "shop_paid"]]) {
       let paid = p.list.filter(e => e.type === back).reduce((s, e) => s + e.amount, 0);
       for (const e of p.list.filter(e => e.type === loan).sort((a, b) => a.date.localeCompare(b.date))) {
         const used = Math.min(paid, e.amount); paid -= used;
@@ -306,7 +329,7 @@ function reminders() {
 /* ---------- পর্দা ---------- */
 const sorted = () => [...entries].sort((a, b) => b.date.localeCompare(a.date) || (b.createdAt || 0) - (a.createdAt || 0));
 const txHtml = list => list.length ? list.map(e => {
-  const plus = ["salary", "borrowed", "got_back"].includes(e.type), minus = ["lent", "expense", "paid_back"].includes(e.type);
+  const plus = ["salary", "borrowed", "got_back"].includes(e.type), minus = ["lent", "expense", "paid_back", "shop", "shop_paid"].includes(e.type);
   return `<button class="item" data-id="${esc(e.id)}"><span><b>${esc(e.person || e.note || TYPES[e.type])}</b><span class="muted">${esc(TYPES[e.type] || e.type)}${e.category ? " • " + esc(e.category) : ""} • ${esc(e.date)}</span></span><b class="${plus ? "pos" : minus ? "neg" : ""}">${plus ? "+" : minus ? "-" : ""}${fmt(e.amount)}</b></button>`;
 }).join("") : `<p class="muted">এখনো কোনো হিসাব নেই।</p>`;
 
@@ -316,7 +339,7 @@ function render() {
   $("recv").textContent = m(t.recv); $("pay").textContent = m(t.pay);
   $("recent").innerHTML = txHtml(sorted().slice(0, 5));
   const q = $("search").value.trim().normalize("NFC").toLowerCase(), f = $("filter").value, mo = $("fMonth").value;
-  const found = sorted().filter(e => (!f || (f === "loan" ? LOAN.includes(e.type) : e.type === f)) && (!mo || e.date.startsWith(mo)) && (!q || match(e, q)));
+  const found = sorted().filter(e => (!f || (f === "loan" ? LOAN.includes(e.type) : f === "shop" ? e.type.startsWith("shop") : f === "saving" ? ["saving", "unsave"].includes(e.type) : e.type === f)) && (!mo || e.date.startsWith(mo)) && (!q || match(e, q)));
   /* ব্যক্তি অনুযায়ী দেখলে প্রত্যেকের পুরো বাকি দেখায় */
   const keys = new Set(found.filter(e => e.person).map(e => keyOf(e.person)));
   $("allTx").innerHTML = byPerson ? personRows(people(entries).filter(p => keys.has(p.key))) : txHtml(found);
@@ -326,7 +349,7 @@ function render() {
   const rem = reminders();
   $("bellCount").textContent = rem.length; $("bellCount").hidden = !rem.length;
   const name = profile.name || user.displayName || (user.email || "").split("@")[0] || "ব্যবহারকারী";
-  $("uName").textContent = name; $("uSub").textContent = user.email || user.phoneNumber || ""; $("avatar").innerHTML = /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(profile.photo || "") ? `<img src="${profile.photo}" alt="">` : `<svg class="ic"><use href="#i-user"/></svg>`;
+  $("uName").textContent = name; $("uSub").textContent = phoneOf() || user.email || user.phoneNumber || ""; $("avatar").innerHTML = /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(profile.photo || "") ? `<img src="${profile.photo}" alt="">` : `<svg class="ic"><use href="#i-user"/></svg>`;
   renderReport(); notify(rem);
 }
 function renderReport() {
@@ -334,7 +357,7 @@ function renderReport() {
   const d = new Date(mo + "-15T00:00:00"); d.setMonth(d.getMonth() - 1);
   const list = entries.filter(e => e.date.startsWith(mo)), t = totals(list), prev = totals(entries.filter(e => e.date.startsWith(ymd(d).slice(0, 7))));
   const cats = {};
-  list.filter(e => e.type === "expense").forEach(e => cats[e.category || "অন্যান্য"] = (cats[e.category || "অন্যান্য"] || 0) + e.amount);
+  list.filter(e => e.type === "expense" || e.type === "shop").forEach(e => { const c = e.type === "shop" ? "দোকান বাকী" : e.category || "অন্যান্য"; cats[c] = (cats[c] || 0) + e.amount; });
   const diff = t.expense - prev.expense;
   $("report").innerHTML = `<p>মোট আয়: <b class="pos">${fmt(t.income)}</b><br>মোট খরচ: <b class="neg">${fmt(t.expense)}</b><br>আয় বাদ খরচ: <b>${fmt(t.income - t.expense)}</b><br>সঞ্চয়: <b>${fmt(t.saving)}</b></p><p class="muted">আগের মাসের চেয়ে খরচ ${fmt(Math.abs(diff))} ${diff > 0 ? "বেশি" : "কম"}</p><h3>কোথায় খরচ</h3>` +
     (Object.keys(cats).length ? Object.entries(cats).sort((a, b) => b[1] - a[1]).map(([c, v]) => `<div>${esc(c)}: ${fmt(v)} (${Math.round(v / t.expense * 100)}%)</div><div class="bar"><i style="width:${v / t.expense * 100}%"></i></div>`).join("") : `<p class="muted">এই মাসে খরচ নেই।</p>`);
@@ -351,11 +374,11 @@ const close = () => $("modal").hidden = true;
 
 function entryForm(type, old, preset) {
   const e = old || {type, date: today(), person: preset || ""};
-  const group = [["lent", "got_back"], ["borrowed", "paid_back"]].find(g => g.includes(e.type));
+  const group = [["lent", "got_back"], ["borrowed", "paid_back"], ["shop", "shop_paid"], ["saving", "unsave"]].find(g => g.includes(e.type));
   open(`<h3>${old ? "হিসাব সম্পাদনা" : "নতুন হিসাব"}</h3>
   <label>ধরন<select id="eType">${(old ? [e.type] : group || Object.keys(TYPES)).map(k => `<option value="${k}" ${k === e.type ? "selected" : ""}>${TYPES[k]}</option>`).join("")}</select></label>
   <label>টাকা<input id="eAmt" type="number" inputmode="decimal" min="1" value="${e.amount || ""}"></label>
-  <label id="lPerson">ব্যক্তির নাম<input id="ePerson" list="names" value="${esc(e.person)}"></label>
+  <label id="lPerson"><span id="personLabel">ব্যক্তির নাম</span><input id="ePerson" list="names" value="${esc(e.person)}"></label>
   <datalist id="names">${people(entries).map(p => `<option value="${esc(p.name)}">`).join("")}</datalist>
   <label id="lCat">খাত<select id="eCat">${CATS.map(c => `<option ${c === e.category ? "selected" : ""}>${c}</option>`).join("")}</select></label>
   <label>তারিখ<input id="eDate" type="date" value="${esc(e.date)}"></label>
@@ -370,7 +393,8 @@ function entryForm(type, old, preset) {
   const sync = () => {
     const k = $("eType").value;
     $("lPerson").hidden = !LOAN.includes(k); $("lCat").hidden = k !== "expense";
-    $("lDue").hidden = !(k === "lent" || k === "borrowed"); $("payBox").hidden = !(k === "lent" || k === "paid_back");
+    $("lDue").hidden = !["lent", "borrowed", "shop"].includes(k); $("payBox").hidden = !["lent", "paid_back", "shop_paid"].includes(k);
+    $("personLabel").textContent = k.startsWith("shop") ? "দোকানের নাম" : "ব্যক্তির নাম";
   };
   $("eType").onchange = sync; sync();
   document.querySelectorAll("[data-pkg]").forEach(a => {
@@ -383,20 +407,21 @@ function entryForm(type, old, preset) {
     if (!/^01[3-9]\d{8}$/.test(n)) return toast("১১ সংখ্যার সঠিক নম্বর দিন", true);
     navigator.clipboard.writeText(n).then(() => toast("নম্বর কপি হয়েছে")).catch(() => toast("কপি হয়নি", true));
   };
-  const negative = list => people(list).some(p => p.recv < -0.001 || p.pay < -0.001);
+  const left = (p, a, b) => p.list.reduce((s, x) => s + (x.type === a ? x.amount : x.type === b ? -x.amount : 0), 0);
+  const negative = list => totals(list).saving < -0.001 || people(list).some(p => [["lent", "got_back"], ["borrowed", "paid_back"], ["shop", "shop_paid"]].some(([a, b]) => left(p, a, b) < -0.001));
   $("save").onclick = () => {
     const k = $("eType").value, amount = Number($("eAmt").value), person = LOAN.includes(k) ? $("ePerson").value.trim() : "";
     if (!(amount > 0)) return toast("সঠিক টাকার পরিমাণ লিখুন", true);
     if (LOAN.includes(k) && !person) return toast("ব্যক্তির নাম লিখুন", true);
     const data = {type: k, amount, person, note: $("eNote").value.trim() || person || TYPES[k], date: $("eDate").value || today(), due: $("lDue").hidden ? "" : $("eDue").value, category: k === "expense" ? $("eCat").value : "", trxId: $("payBox").hidden ? (e.trxId || "") : $("eTrx").value.trim(), createdAt: e.createdAt || Date.now()};
     const next = entries.filter(x => x.id !== e.id).concat(norm(e.id || "new", data));
-    if (negative(next) && !negative(entries)) return toast("এই ব্যক্তির বাকি টাকার চেয়ে ফেরত বেশি হচ্ছে", true);
+    if (negative(next) && !negative(entries)) return toast(k === "unsave" ? "সঞ্চয়ে যত আছে তার চেয়ে বেশি তোলা যাবে না" : "যত বাকি আছে তার চেয়ে বেশি দেওয়া যাবে না", true);
     /* অফলাইনেও কাজ করে, তাই সার্ভারের জন্য অপেক্ষা করা হয় না */
     (old ? entryCol().doc(e.id).set(data) : entryCol().add(data)).catch(fail);
     close(); toast("সেভ হয়েছে");
   };
   if (old) $("del").onclick = () => {
-    if (negative(entries.filter(x => x.id !== e.id)) && !negative(entries)) return toast("আগে এই ব্যক্তির ফেরতের হিসাব মুছুন", true);
+    if (negative(entries.filter(x => x.id !== e.id)) && !negative(entries)) return toast("আগে এর ফেরত, শোধ বা তোলার হিসাব মুছুন", true);
     if (!confirm("এই হিসাবটি মুছে ফেলবেন?")) return;
     entryCol().doc(e.id).delete().catch(fail); close(); toast("মুছে ফেলা হয়েছে");
   };
@@ -414,7 +439,9 @@ function personView(key) {
   <p>বাকি পাবেন: <b class="pos">${fmt(p.recv)}</b> • বাকি দেবেন: <b class="neg">${fmt(p.pay)}</b></p>
   <div class="row"><button class="btn alt" data-quick="lent" data-name="${esc(p.name)}">আরও দিলাম</button><button class="btn alt" data-quick="borrowed" data-name="${esc(p.name)}">আরও নিলাম</button></div>
   ${p.recv > 0 ? `<button class="btn" data-quick="got_back" data-name="${esc(p.name)}">ফেরত পেলাম</button><a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">WhatsApp এ মনে করিয়ে দিন</a>` : ""}
-  ${p.pay > 0 ? `<button class="btn" data-quick="paid_back" data-name="${esc(p.name)}">ফেরত দিলাম</button>` : ""}
+  ${sum("borrowed") > sum("paid_back") ? `<button class="btn" data-quick="paid_back" data-name="${esc(p.name)}">ফেরত দিলাম</button>` : ""}
+  ${sum("shop") ? `<p>দোকান বাকী: <b>${fmt(sum("shop"))}</b> • শোধ: <b>${fmt(sum("shop_paid"))}</b></p><button class="btn alt" data-quick="shop" data-name="${esc(p.name)}">আরও বাকী নিলাম</button>` : ""}
+  ${sum("shop") > sum("shop_paid") ? `<button class="btn" data-quick="shop_paid" data-name="${esc(p.name)}">দোকান বাকী শোধ করলাম</button>` : ""}
   <h3>আলাদা আলাদা হিসাব</h3>${txHtml([...p.list].sort((a, b) => b.date.localeCompare(a.date)))}`);
 }
 /* ছবি ছোট করে প্রোফাইলেই রাখা হয়, তাই আলাদা স্টোরেজ লাগে না */
@@ -430,7 +457,7 @@ function profileForm(first) {
   <label>প্রোফাইল ছবি<input id="pPhoto" type="file" accept="image/*"></label>
   <img id="pPrev" alt="" style="width:90px;height:90px;border-radius:50%;margin-top:8px" hidden>
   <button class="btn alt" id="pNoPhoto">ছবি সরান</button>
-  ${f("pName", "পুরো নাম *", profile.name || user.displayName)}${f("pMobile", "মোবাইল", profile.mobile || (user.phoneNumber || "").replace("+88", ""), "tel")}
+  ${f("pName", "পুরো নাম *", profile.name || user.displayName)}${f("pMobile", "মোবাইল", profile.mobile || phoneOf() || (user.phoneNumber || "").replace("+88", ""), "tel")}
   ${f("pAddr", "ঠিকানা", profile.address)}${f("pJob", "পেশা", profile.job)}
   ${f("pSalary", "মাসিক বেতন", profile.salary, "number")}${f("pDay", "বেতনের তারিখ (১-৩১)", profile.salaryDay, "number")}
   ${f("pBudget", "মাসিক খরচের বাজেট", profile.budget, "number")}
@@ -530,7 +557,7 @@ $("share").onclick = () => {
 $("mSaving").onclick = () => {
   const s = totals(entries).saving, g = profile.goal || 0;
   open(`<h3>🏦 সঞ্চয়</h3><p>জমা: <b>${fmt(s)}</b>${g ? " / " + fmt(g) + " (" + Math.round(s / g * 100) + "%)" : ""}</p><div class="bar"><i style="width:${g ? Math.min(100, s / g * 100) : 0}%"></i></div>
-  <label>লক্ষ্য<input id="goal" type="number" value="${g || ""}"></label><button class="btn" id="goalSave">লক্ষ্য সেভ</button><button class="btn alt" data-add="saving">সঞ্চয় যোগ</button>`);
+  <label>লক্ষ্য<input id="goal" type="number" value="${g || ""}"></label><button class="btn" id="goalSave">লক্ষ্য সেভ</button><button class="btn alt" data-add="saving">সঞ্চয় যোগ</button><button class="btn alt" data-add="unsave">সঞ্চয় থেকে তুলুন</button>`);
   $("goalSave").onclick = () => { userDoc().set({goal: Number($("goal").value) || 0}, {merge: true}).catch(fail); close(); toast("সেভ হয়েছে"); };
 };
 $("mNotif").onclick = async () => {
@@ -577,18 +604,62 @@ $("login").onclick = () => { const c = needMail(); if (c) auth.signInWithEmailAn
 $("signup").onclick = () => { const c = needMail(); if (c) auth.createUserWithEmailAndPassword(...c).catch(fail); };
 $("forgot").onclick = () => { const e = $("email").value.trim(); if (!e) return toast("আগে ইমেইল লিখুন", true); auth.sendPasswordResetEmail(e).then(() => toast("রিসেট লিংক ইমেইলে পাঠানো হয়েছে")).catch(fail); };
 $("google").onclick = () => auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(fail);
-let confirmation, verifier;
-$("otpSend").onclick = () => {
-  const n = $("phone").value.trim();
-  if (!/^01[3-9]\d{8}$/.test(n)) return toast("১১ সংখ্যার সঠিক নম্বর দিন", true);
-  verifier ||= new firebase.auth.RecaptchaVerifier("captcha", {size: "invisible"});
-  $("otpSend").disabled = true;
-  auth.signInWithPhoneNumber("+88" + n, verifier).then(c => {
-    confirmation = c; $("otpBox").hidden = false; toast("OTP পাঠানো হয়েছে");
-    let s = 60; const i = setInterval(() => { $("otpSend").textContent = --s > 0 ? "আবার পাঠান (" + s + ")" : "আবার পাঠান"; if (s <= 0) { clearInterval(i); $("otpSend").disabled = false; } }, 1000);
-  }).catch(e => { $("otpSend").disabled = false; fail(e); });
+const phoneCreds = () => {
+  const n = $("phone").value.trim(), p = $("mPass").value;
+  if (!/^01[3-9]\d{8}$/.test(n)) { toast("১১ সংখ্যার সঠিক মোবাইল নম্বর দিন", true); return null; }
+  if (p.length < 6) { toast("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন", true); return null; }
+  return [n + PHONE_MAIL, p];
 };
-$("otpVerify").onclick = () => confirmation?.confirm($("otp").value.trim()).catch(fail);
+$("mLogin").onclick = () => { const c = phoneCreds(); if (c) auth.signInWithEmailAndPassword(...c).catch(fail); };
+$("mSignup").onclick = () => {
+  if ($("regBox").hidden) { $("regBox").hidden = false; $("mLogin").textContent = "অ্যাকাউন্ট থাকলে লগইন"; return toast("পাসওয়ার্ড আবার লিখে টিক দিন, তারপর আবার চাপুন"); }
+  const c = phoneCreds(); if (!c) return;
+  if ($("mPass2").value !== c[1]) return toast("দুইবারের পাসওয়ার্ড মেলেনি", true);
+  if (!$("agree").checked) return toast("সতর্কতাটি পড়ে টিক দিন", true);
+  auth.createUserWithEmailAndPassword(...c).catch(fail);
+};
+$("showPass").onchange = () => ["mPass", "mPass2", "pass"].forEach(i => $(i).type = $("showPass").checked ? "text" : "password");
+
+const WHATSAPP = "8801928608301";
+document.addEventListener("click", ev => {
+  if (ev.target.closest("[data-feedback]")) window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("NISSHO Hishabghor অ্যাপ নিয়ে আমার মতামত: "), "_blank", "noopener");
+});
+const privacy = () => open(`<h3>🔐 প্রাইভেসি পলিসি</h3>
+<p><b>কী তথ্য রাখা হয়</b><br>নাম, ইমেইল বা মোবাইল নম্বর, প্রোফাইলে আপনার দেওয়া তথ্য ও ছবি, আর আপনার হিসাব (যার মধ্যে অন্যদের নামও থাকতে পারে)।</p>
+<p><b>কোথায় থাকে</b><br>Google এর Firebase সার্ভারে। থিম, PIN লক ও অফলাইন কপি আপনার ফোনে থাকে।</p>
+<p><b>কে দেখতে পারে</b><br>আপনি নিজে। অন্য কোনো ব্যবহারকারী দেখতে পারে না। তবে অ্যাপের মালিক (NISSHO) Firebase Console থেকে সংরক্ষিত তথ্য দেখতে পারেন। পাসওয়ার্ড দেখা যায় না।</p>
+<p><b>যা করা হয় না</b><br>আপনার তথ্য বিক্রি বা বিজ্ঞাপনে ব্যবহার করা হয় না। bKash/Nagad এর PIN বা OTP কখনো চাওয়া হয় না।</p>
+<p><b>মুছে ফেলা</b><br>আরও → অ্যাকাউন্ট ডিলিট থেকে আপনার প্রোফাইল, হিসাব ও অ্যাকাউন্ট মুছতে পারবেন। ডাউনলোড করা ব্যাকআপ ফাইল আপনার ফোনে থেকে যাবে।</p>
+<p><b>যোগাযোগ</b><br>WhatsApp: 01928608301</p>`);
+$("privacy1").onclick = $("mPrivacy").onclick = privacy;
+
+$("mDelete").onclick = () => {
+  const usesPass = user.providerData?.some(p => p.providerId === "password");
+  open(`<h3 class="neg">❌ অ্যাকাউন্ট ডিলিট</h3><p>আপনার প্রোফাইল, সব হিসাব ও অ্যাকাউন্ট স্থায়ীভাবে মুছে যাবে। আর ফেরত আসবে না।</p>
+  <button class="btn alt" id="dBackup">⬇️ আগে ব্যাকআপ নিন</button>
+  ${usesPass ? `<label>আপনার পাসওয়ার্ড<input id="dPass" type="password"></label>` : ""}
+  <label>নিশ্চিত করতে DELETE লিখুন<input id="dText" autocomplete="off"></label><button class="btn danger" id="dGo">অ্যাকাউন্ট মুছুন</button>`);
+  $("dBackup").onclick = () => $("mBackup").click();
+  $("dGo").onclick = async () => {
+    if ($("dText").value.trim().toUpperCase() !== "DELETE") return toast("DELETE লিখুন", true);
+    if (!navigator.onLine) return toast("ডিলিট করতে ইন্টারনেট লাগবে", true);
+    const me = auth.currentUser, col = entryCol(), doc = userDoc();
+    $("dGo").disabled = true;
+    try {
+      /* আগে পরিচয় যাচাই, তারপর তথ্য মোছা */
+      if (usesPass) await me.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(me.email, $("dPass").value));
+      else await me.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());
+      const all = await col.get({source: "server"}), refs = [];
+      all.forEach(d => refs.push(d.id));
+      unsubs.forEach(f => f()); unsubs = [];
+      for (const id of refs) await col.doc(id).delete();
+      await doc.delete();
+      store.set(pinKey(), null);
+      await me.delete();
+      toast("অ্যাকাউন্ট মুছে ফেলা হয়েছে");
+    } catch (e) { if ($("dGo")) $("dGo").disabled = false; fail(e); }
+  };
+};
 $("logout").onclick = () => auth.signOut();
 
 auth.onAuthStateChanged(async u => {
