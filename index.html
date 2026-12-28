@@ -88,6 +88,7 @@ header{background:linear-gradient(135deg,#071A40,#0B2A63);border-bottom:0;paddin
 .dept:last-child{border-bottom:0}.dept span{flex:1}
 nav{background:var(--nav)}nav button{color:var(--text)}nav button .ic{display:block;margin:0 auto 2px;width:26px;height:26px}nav button.on{color:var(--navon)}
 .search{margin:12px 12px 0;width:calc(100% - 24px)}
+#calcLive{display:block;text-align:right;min-height:26px;padding:2px 12px 0;font-size:20px;font-weight:700;color:var(--muted)}
 .calc input{text-align:right;font-size:24px;font-weight:700}
 .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
 .keys button{padding:12px 0;border-radius:12px;background:var(--soft);color:var(--text);font-size:18px;font-weight:700}
@@ -183,7 +184,8 @@ nav{background:var(--nav)}nav button{color:var(--text)}nav button .ic{display:bl
       <button class="dept" data-go="more"><svg class="ic " aria-hidden="true"><use href="#i-gear"/></svg><span>সেটিংস</span><svg class="ic " aria-hidden="true"><use href="#i-next"/></svg></button>
     </div>
     <div class="card calc"><h3>🧮 ক্যালকুলেটর</h3>
-      <input id="calcView" readonly value="0" aria-label="ক্যালকুলেটরের ফল">
+      <input id="calcView" readonly value="0" aria-label="ক্যালকুলেটরের হিসাব">
+      <output id="calcLive" aria-live="polite"></output>
       <div class="keys" id="keys"></div>
       <button class="btn alt" id="calcUse">ফলাফল হিসাবে যোগ করুন</button>
     </div>
@@ -222,7 +224,7 @@ nav{background:var(--nav)}nav button{color:var(--text)}nav button .ic{display:bl
       <button class="item" id="mPrivacy">🔐 প্রাইভেসি পলিসি</button>
       <button class="item neg" id="mDelete">❌ অ্যাকাউন্ট ডিলিট</button>
       <button class="item" id="logout">🚪 লগআউট</button>
-      <input type="file" id="file" accept=".json,application/json" hidden>
+      <input type="file" id="file" accept=".html,.json,text/html,application/json" hidden>
     </div>
   </section>
 
@@ -308,17 +310,7 @@ const match = (e, q) => (e.person + " " + (e.note || "") + " " + (e.category || 
 let byPerson = false;
 /* ফেরতের টাকা আগে পুরোনো ধার থেকে কাটা হয় */
 function reminders() {
-  const out = [], soon = ymd(new Date(Date.now() + 7 * 864e5));
-  for (const p of people(entries)) {
-    for (const [loan, back] of [["lent", "got_back"], ["borrowed", "paid_back"], ["shop", "shop_paid"]]) {
-      let paid = p.list.filter(e => e.type === back).reduce((s, e) => s + e.amount, 0);
-      for (const e of p.list.filter(e => e.type === loan).sort((a, b) => a.date.localeCompare(b.date))) {
-        const used = Math.min(paid, e.amount); paid -= used;
-        const left = e.amount - used;
-        if (left > 0 && e.due && e.due <= soon) out.push({due: e.due, person: p.name, text: (loan === "lent" ? p.name + " থেকে " + fmt(left) + " পাবেন" : p.name + " কে " + fmt(left) + " দিতে হবে") + (e.due < today() ? " (তারিখ পার)" : e.due === today() ? " (আজ)" : " (" + e.due + ")")});
-      }
-    }
-  }
+  const out = [];
   const month = today().slice(0, 7), spent = totals(entries.filter(e => e.date.startsWith(month))).expense;
   if (profile.budget > 0 && spent >= profile.budget * 0.8) out.push({due: today(), text: "এই মাসের বাজেটের " + Math.round(spent / profile.budget * 100) + "% খরচ হয়েছে"});
   if (profile.salaryDay && Number(profile.salaryDay) === new Date().getDate()) out.push({due: today(), text: "আজ বেতনের তারিখ, বেতন যোগ করুন"});
@@ -382,38 +374,21 @@ function entryForm(type, old, preset) {
   <datalist id="names">${people(entries).map(p => `<option value="${esc(p.name)}">`).join("")}</datalist>
   <label id="lCat">খাত<select id="eCat">${CATS.map(c => `<option ${c === e.category ? "selected" : ""}>${c}</option>`).join("")}</select></label>
   <label>তারিখ<input id="eDate" type="date" value="${esc(e.date)}"></label>
-  <label id="lDue">ফেরতের তারিখ (ঐচ্ছিক)<input id="eDue" type="date" value="${esc(e.due || "")}"></label>
   <label>নোট<input id="eNote" value="${esc(e.note && e.note !== e.person && e.note !== TYPES[e.type] ? e.note : "")}"></label>
-  <div id="payBox"><label>bKash/Nagad নম্বর<input id="eNum" type="tel" maxlength="11" placeholder="01XXXXXXXXX"></label>
-    <button class="btn alt" id="copyNum">📋 নম্বর কপি</button>
-    <div class="row apps"><a class="btn bk" data-pkg="com.bKash.customerapp">bKash অ্যাপ খুলুন</a><a class="btn ng" data-pkg="com.konasl.nagad">Nagad অ্যাপ খুলুন</a></div>
-    <p class="muted">নম্বর লিখে বোতাম চাপলে নম্বরটি কপি হবে। অ্যাপে পেস্ট করে টাকা পাঠান, তারপর এখানে এসে সেভ করুন। Play Store খুললে সেখানে "Open" চাপুন। ডায়াল: <a href="tel:*247%23">*247#</a> • <a href="tel:*167%23">*167#</a><br>এই অ্যাপে কখনো PIN বা OTP দেবেন না।</p>
-    <label>TrxID (ঐচ্ছিক)<input id="eTrx" value="${esc(e.trxId || "")}"></label></div>
   <button class="btn" id="save">সেভ করুন</button>${old ? `<button class="btn danger" id="del">মুছুন</button>` : ""}`);
   const sync = () => {
     const k = $("eType").value;
     $("lPerson").hidden = !LOAN.includes(k); $("lCat").hidden = k !== "expense";
-    $("lDue").hidden = !["lent", "borrowed", "shop"].includes(k); $("payBox").hidden = !["lent", "paid_back", "shop_paid"].includes(k);
     $("personLabel").textContent = k.startsWith("shop") ? "দোকানের নাম" : "ব্যক্তির নাম";
   };
   $("eType").onchange = sync; sync();
-  document.querySelectorAll("[data-pkg]").forEach(a => {
-    const pkg = a.dataset.pkg, store_ = "https://play.google.com/store/apps/details?id=" + pkg;
-    a.href = /Android/i.test(navigator.userAgent) ? "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=" + pkg + ";S.browser_fallback_url=" + encodeURIComponent(store_) + ";end" : (pkg.includes("bKash") ? "https://www.bkash.com" : "https://nagad.com.bd");
-    a.onclick = () => { const n = $("eNum").value.trim(); if (/^01[3-9]\d{8}$/.test(n)) navigator.clipboard.writeText(n).catch(() => {}); };
-  });
-  $("copyNum").onclick = () => {
-    const n = $("eNum").value.trim();
-    if (!/^01[3-9]\d{8}$/.test(n)) return toast("১১ সংখ্যার সঠিক নম্বর দিন", true);
-    navigator.clipboard.writeText(n).then(() => toast("নম্বর কপি হয়েছে")).catch(() => toast("কপি হয়নি", true));
-  };
   const left = (p, a, b) => p.list.reduce((s, x) => s + (x.type === a ? x.amount : x.type === b ? -x.amount : 0), 0);
   const negative = list => totals(list).saving < -0.001 || people(list).some(p => [["lent", "got_back"], ["borrowed", "paid_back"], ["shop", "shop_paid"]].some(([a, b]) => left(p, a, b) < -0.001));
   $("save").onclick = () => {
     const k = $("eType").value, amount = Number($("eAmt").value), person = LOAN.includes(k) ? $("ePerson").value.trim() : "";
     if (!(amount > 0)) return toast("সঠিক টাকার পরিমাণ লিখুন", true);
     if (LOAN.includes(k) && !person) return toast("ব্যক্তির নাম লিখুন", true);
-    const data = {type: k, amount, person, note: $("eNote").value.trim() || person || TYPES[k], date: $("eDate").value || today(), due: $("lDue").hidden ? "" : $("eDue").value, category: k === "expense" ? $("eCat").value : "", trxId: $("payBox").hidden ? (e.trxId || "") : $("eTrx").value.trim(), createdAt: e.createdAt || Date.now()};
+    const data = {type: k, amount, person, note: $("eNote").value.trim() || person || TYPES[k], date: $("eDate").value || today(), category: k === "expense" ? $("eCat").value : "", createdAt: e.createdAt || Date.now()};
     const next = entries.filter(x => x.id !== e.id).concat(norm(e.id || "new", data));
     if (negative(next) && !negative(entries)) return toast(k === "unsave" ? "সঞ্চয়ে যত আছে তার চেয়ে বেশি তোলা যাবে না" : "যত বাকি আছে তার চেয়ে বেশি দেওয়া যাবে না", true);
     /* অফলাইনেও কাজ করে, তাই সার্ভারের জন্য অপেক্ষা করা হয় না */
@@ -438,7 +413,7 @@ function personView(key) {
   open(`<h3>${esc(p.name)}</h3><p>মোট ধার দিলাম: <b>${fmt(sum("lent"))}</b><br>ফেরত পেলাম: <b>${fmt(sum("got_back"))}</b><br>মোট ধার নিলাম: <b>${fmt(sum("borrowed"))}</b><br>ফেরত দিলাম: <b>${fmt(sum("paid_back"))}</b></p>
   <p>বাকি পাবেন: <b class="pos">${fmt(p.recv)}</b> • বাকি দেবেন: <b class="neg">${fmt(p.pay)}</b></p>
   <div class="row"><button class="btn alt" data-quick="lent" data-name="${esc(p.name)}">আরও দিলাম</button><button class="btn alt" data-quick="borrowed" data-name="${esc(p.name)}">আরও নিলাম</button></div>
-  ${p.recv > 0 ? `<button class="btn" data-quick="got_back" data-name="${esc(p.name)}">ফেরত পেলাম</button><a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">WhatsApp এ মনে করিয়ে দিন</a>` : ""}
+  ${p.recv > 0 ? `<button class="btn" data-quick="got_back" data-name="${esc(p.name)}">ফেরত পেলাম</button><a class="btn alt" target="_blank" rel="noopener" href="${waLink(msg)}">WhatsApp এ মনে করিয়ে দিন</a>` : ""}
   ${sum("borrowed") > sum("paid_back") ? `<button class="btn" data-quick="paid_back" data-name="${esc(p.name)}">ফেরত দিলাম</button>` : ""}
   ${sum("shop") ? `<p>দোকান বাকী: <b>${fmt(sum("shop"))}</b> • শোধ: <b>${fmt(sum("shop_paid"))}</b></p><button class="btn alt" data-quick="shop" data-name="${esc(p.name)}">আরও বাকী নিলাম</button>` : ""}
   ${sum("shop") > sum("shop_paid") ? `<button class="btn" data-quick="shop_paid" data-name="${esc(p.name)}">দোকান বাকী শোধ করলাম</button>` : ""}
@@ -522,6 +497,8 @@ for (const k of ["C", "⌫", "%", "÷", "7", "8", "9", "×", "4", "5", "6", "-",
     else if (k === "%") { if (/\d$/.test(expr)) expr += "%"; }
     else if (!expr.endsWith("%")) expr += k;
     $("calcView").value = expr || "0";
+    const done = expr.replace(/[+\-×÷]+$/, ""), live = calculate(done);
+    $("calcLive").textContent = /[+\-×÷%]/.test(done) && Number.isFinite(live) ? "= " + live.toLocaleString("en-IN", {maximumFractionDigits: 6}) : "";
   };
   $("keys").append(b);
 }
@@ -581,14 +558,27 @@ async function lock() {
   return p !== null && await hash(p) === saved;
 }
 $("mBackup").onclick = () => {
+  const rows = [...entries].sort((a, b) => a.date.localeCompare(b.date) || (a.createdAt || 0) - (b.createdAt || 0)).map((e, i) =>
+    `<tr><td>${i + 1}</td><td>${esc(e.person || (e.note !== TYPES[e.type] && e.note) || e.category || "-")}</td><td>${esc(TYPES[e.type] || e.type)}</td><td class="n">${esc(fmt(e.amount))}</td><td>${esc(e.date.split("-").reverse().join("/"))}</td></tr>`).join("");
+  const t = totals(entries), mobile = profile.mobile || phoneOf();
+  /* নিচের লুকানো অংশ দিয়ে অ্যাপ আবার হিসাব ফিরিয়ে আনে */
+  const data = JSON.stringify({entries, profile}).replace(/</g, "\\u003c");
+  const html = `<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NISSHO Hishabghor হিসাব</title>
+<style>body{font-family:sans-serif;margin:14px;color:#0B1F4D}h2{margin:0}table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}th,td{border:1px solid #c9d2e3;padding:6px 4px;text-align:left}th{background:#0B2A63;color:#fff}.n{text-align:right;white-space:nowrap}button{padding:10px 16px;margin-top:14px}@media print{button{display:none}}</style></head><body>
+<h2>NISSHO HISHABGHOR</h2><p>নাম: <b>${esc(profile.name || "")}</b>${mobile ? "<br>মোবাইল: <b>" + esc(mobile) + "</b>" : ""}<br>ডাউনলোডের তারিখ: ${today().split("-").reverse().join("/")}</p>
+<p>মোট পাওনা: <b>${fmt(t.recv)}</b> • মোট দেনা: <b>${fmt(t.pay)}</b></p>
+<table><tr><th>নং</th><th>নাম / বিবরণ</th><th>ধরন</th><th>টাকা</th><th>তারিখ</th></tr>${rows}</table>
+<button onclick="print()">PDF সেভ করুন</button>
+<script type="application/json" id="nhdata">${data}<\/script></body></html>`;
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([JSON.stringify({entries, profile})], {type: "application/json"}));
-  a.download = "nissho-backup-" + today() + ".json"; a.click(); URL.revokeObjectURL(a.href);
+  a.href = URL.createObjectURL(new Blob([html], {type: "text/html"}));
+  a.download = "NISSHO-hisab-" + today() + ".html"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
 $("mRestore").onclick = () => $("file").click();
 $("file").onchange = async () => {
   try {
-    const data = JSON.parse(await $("file").files[0].text());
+    const text = await $("file").files[0].text();
+    const data = JSON.parse(text.trim().startsWith("{") ? text : new DOMParser().parseFromString(text, "text/html").getElementById("nhdata").textContent);
     const list = data.entries.filter(e => TYPES[e.type] && e.amount > 0 && /^[\w-]+$/.test(e.id));
     if (!confirm(list.length + " টি হিসাব ফিরিয়ে আনবেন?")) return;
     for (const {id, ...e} of list) entryCol().doc(id).set(e).catch(fail);
@@ -621,16 +611,17 @@ $("mSignup").onclick = () => {
 $("showPass").onchange = () => ["mPass", "mPass2", "pass"].forEach(i => $(i).type = $("showPass").checked ? "text" : "password");
 
 const WHATSAPP = "8801928608301";
-document.addEventListener("click", ev => {
-  if (ev.target.closest("[data-feedback]")) window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("NISSHO Hishabghor অ্যাপ নিয়ে আমার মতামত: "), "_blank", "noopener");
-});
+/* ফোনে সরাসরি WhatsApp অ্যাপ, কম্পিউটারে ওয়েব */
+const waLink = (text, phone) => (/Android|iPhone|iPad/i.test(navigator.userAgent) ? "whatsapp://send?" : "https://api.whatsapp.com/send?") + (phone ? "phone=" + phone + "&" : "") + "text=" + encodeURIComponent(text);
+const feedbackLink = () => waLink("NISSHO Hishabghor অ্যাপ নিয়ে আমার মতামত: ", WHATSAPP);
+document.addEventListener("click", ev => { if (ev.target.closest("[data-feedback]")) location.href = feedbackLink(); });
 const privacy = () => open(`<h3>🔐 প্রাইভেসি পলিসি</h3>
 <p><b>কী তথ্য রাখা হয়</b><br>নাম, ইমেইল বা মোবাইল নম্বর, প্রোফাইলে আপনার দেওয়া তথ্য ও ছবি, আর আপনার হিসাব (যার মধ্যে অন্যদের নামও থাকতে পারে)।</p>
 <p><b>কোথায় থাকে</b><br>Google এর Firebase সার্ভারে। থিম, PIN লক ও অফলাইন কপি আপনার ফোনে থাকে।</p>
 <p><b>কে দেখতে পারে</b><br>আপনি নিজে। অন্য কোনো ব্যবহারকারী দেখতে পারে না। তবে অ্যাপের মালিক (NISSHO) Firebase Console থেকে সংরক্ষিত তথ্য দেখতে পারেন। পাসওয়ার্ড দেখা যায় না।</p>
 <p><b>যা করা হয় না</b><br>আপনার তথ্য বিক্রি বা বিজ্ঞাপনে ব্যবহার করা হয় না। bKash/Nagad এর PIN বা OTP কখনো চাওয়া হয় না।</p>
 <p><b>মুছে ফেলা</b><br>আরও → অ্যাকাউন্ট ডিলিট থেকে আপনার প্রোফাইল, হিসাব ও অ্যাকাউন্ট মুছতে পারবেন। ডাউনলোড করা ব্যাকআপ ফাইল আপনার ফোনে থেকে যাবে।</p>
-<p><b>যোগাযোগ</b><br>WhatsApp: 01928608301</p>`);
+<p><b>যোগাযোগ</b><br><a class="btn" href="${feedbackLink()}">💬 WhatsApp এ মেসেজ দিন</a></p>`);
 $("privacy1").onclick = $("mPrivacy").onclick = privacy;
 
 $("mDelete").onclick = () => {
