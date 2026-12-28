@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.itznissho_blip.twa",
+        "sha256_cert_fingerprints": ["DF:98:A8:35:4D:31:8E:77:E6:5A:94:5C:63:12:6E:6F:71:CD:98:A3:88:F8:60:95:76:BA:54:70:A2:6D:65:CE"]
+      }
+    }]
