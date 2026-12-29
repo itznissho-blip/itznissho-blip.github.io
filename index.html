@@ -114,6 +114,7 @@ nav{background:var(--nav)}nav button{color:var(--text)}nav button .ic{display:bl
 .quick .q4{grid-column:1/-1;width:calc(50% - 4px);justify-self:center}
 .check{display:flex;gap:8px;align-items:flex-start;color:var(--text);font-size:13px}.check input{width:20px;height:20px;margin:0;flex-shrink:0}
 .warn{border:1px solid var(--gold);border-radius:12px;padding:10px;margin-top:10px}.bk{background:#D6246C}.ng{background:#E4581E}
+#apkBar[hidden],#apkHelp[hidden]{display:none!important}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -667,6 +668,38 @@ auth.onAuthStateChanged(async u => {
   unsubs.push(entryCol().onSnapshot(s => { entries = []; s.forEach(d => entries.push(norm(d.id, d.data()))); render(); }, fail));
 });
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+<!-- APK ডাউনলোড কার্ড -->
+<div id="apkBar" hidden style="position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(3,8,22,.78)">
+<div style="width:100%;max-width:360px;background:#111D33;color:#fff;border-radius:22px;padding:24px 18px 14px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.5)">
+<img src="icon-192.png" alt="" width="68" height="68" style="border-radius:16px">
+<div style="font-size:21px;font-weight:800;margin-top:12px">NISSHO HISHABGHOR</div>
+<div style="font-size:14px;color:#D5DEEF;margin-top:8px">Manage Better... Live Better...</div>
+<span style="display:inline-block;margin-top:12px;padding:4px 12px;border-radius:20px;background:#0E3436;color:#12C45A;font-size:12px;font-weight:600">Official App</span>
+<a href="https://github.com/itznissho-blip/itznissho-blip.github.io/releases/latest/download/NISSHO.apk" style="display:block;margin-top:14px;padding:16px;border-radius:14px;background:#D9A93F;color:#111D33;text-decoration:none"><b style="display:block;font-size:20px">DOWNLOAD APK</b><span style="display:block;font-size:12px;margin-top:8px">NISSHO v1.0</span></a>
+<button id="apkHome" type="button" style="display:block;width:100%;margin-top:6px;padding:10px;background:none;border:0;color:#fff;font-size:14px">Add to Home Screen</button>
+<div id="apkHelp" hidden style="font-size:12px;color:#D5DEEF;margin-bottom:6px">Chrome-এর ⋮ মেনু → "Add to Home screen" চাপুন</div>
+<button id="apkClose" type="button" style="display:block;width:100%;padding:10px;background:none;border:0;border-top:1px solid #24324F;color:#9FB0D0;font-size:13px">ব্রাউজারেই ব্যবহার করুন</button>
+</div></div>
+<script>
+(() => {
+  const get = (s, k) => { try { return s().getItem(k); } catch (e) { return null; } };
+  const set = (s, k, v) => { try { s().setItem(k, v); } catch (e) {} };
+  const ses = () => sessionStorage, loc = () => localStorage;
+  let prompt = null;
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); prompt = e; });
+  if (document.referrer.startsWith("android-app://")) set(ses, "nhInApp", "1");
+  const inApp = get(ses, "nhInApp") || matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches;
+  if (inApp || !/Android/i.test(navigator.userAgent)) return;
+  if (Date.now() - Number(get(loc, "nhApkClosed") || 0) < 3 * 86400000) return;
+  const box = document.getElementById("apkBar");
+  setTimeout(() => { box.hidden = false; }, 2500);
+  document.getElementById("apkClose").onclick = () => { box.hidden = true; set(loc, "nhApkClosed", Date.now()); };
+  document.getElementById("apkHome").onclick = () => {
+    if (prompt) { prompt.prompt(); prompt = null; }
+    else document.getElementById("apkHelp").hidden = false;
+  };
+})();
 </script>
 </body>
 </html>
