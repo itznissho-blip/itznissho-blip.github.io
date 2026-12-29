@@ -133,11 +133,6 @@ nav{background:var(--nav)}nav button{color:var(--text)}nav button .ic{display:bl
     <h3>মোবাইল নম্বর দিয়ে (ফ্রি)</h3>
     <input id="phone" type="tel" maxlength="11" placeholder="01XXXXXXXXX" autocomplete="username">
     <input id="mPass" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)">
-    <div id="regBox" hidden>
-      <input id="mPass2" type="password" placeholder="পাসওয়ার্ডটি আবার লিখুন">
-      <div class="warn">⚠️ <b>পাসওয়ার্ডটি লিখে রাখুন।</b> ভুলে গেলে আপনার আগের হিসাব আর ফিরে পাবেন না।
-        <label class="check"><input type="checkbox" id="agree"> আমি বুঝেছি এবং পাসওয়ার্ড লিখে রেখেছি</label></div>
-    </div>
     <label class="check"><input type="checkbox" id="showPass"> 👁 পাসওয়ার্ড দেখুন</label>
     <button class="btn" id="mLogin">লগইন</button>
     <button class="btn alt" id="mSignup">নতুন অ্যাকাউন্ট খুলুন</button>
@@ -601,15 +596,29 @@ const phoneCreds = () => {
   if (p.length < 6) { toast("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন", true); return null; }
   return [n + PHONE_MAIL, p];
 };
-$("mLogin").onclick = () => { const c = phoneCreds(); if (c) auth.signInWithEmailAndPassword(...c).catch(fail); };
-$("mSignup").onclick = () => {
-  if ($("regBox").hidden) { $("regBox").hidden = false; $("mLogin").textContent = "অ্যাকাউন্ট থাকলে লগইন"; return toast("পাসওয়ার্ড আবার লিখে টিক দিন, তারপর আবার চাপুন"); }
+const NO_MATCH = ["auth/invalid-credential", "auth/invalid-login-credentials", "auth/user-not-found", "auth/wrong-password"];
+$("mLogin").onclick = () => {
   const c = phoneCreds(); if (!c) return;
-  if ($("mPass2").value !== c[1]) return toast("দুইবারের পাসওয়ার্ড মেলেনি", true);
-  if (!$("agree").checked) return toast("সতর্কতাটি পড়ে টিক দিন", true);
-  auth.createUserWithEmailAndPassword(...c).catch(fail);
+  auth.signInWithEmailAndPassword(...c).catch(e => {
+    if (!NO_MATCH.includes(e.code)) return fail(e);
+    openBox(`<h3>⚠️ লগইন হয়নি</h3><div class="warn">পাসওয়ার্ড ভুল, অথবা এই নম্বরে অ্যাকাউন্ট নেই।<br><b>অ্যাকাউন্ট না থাকলে আগে নতুন অ্যাকাউন্ট খুলুন।</b></div><button class="btn" id="goSignup">নতুন অ্যাকাউন্ট খুলুন</button>`);
+    $("goSignup").onclick = () => $("mSignup").click();
+  });
 };
-$("showPass").onchange = () => ["mPass", "mPass2", "pass"].forEach(i => $(i).type = $("showPass").checked ? "text" : "password");
+$("mSignup").onclick = () => {
+  const c = phoneCreds(); if (!c) return;
+  openBox(`<h3>নতুন অ্যাকাউন্ট</h3><p>মোবাইল: <b>${esc($("phone").value.trim())}</b><br>পাসওয়ার্ড: <b style="word-break:break-all">${esc(c[1])}</b></p>
+  <div class="warn">⚠️ <b>পাসওয়ার্ডটি সংরক্ষণ করে রাখুন।</b> ভুলে গেলে আপনার হিসাব আর ফিরে পাবেন না।
+  <label class="check"><input type="checkbox" id="agree"> আমি বুঝেছি এবং পাসওয়ার্ড সংরক্ষণ করে রাখব</label></div>
+  <button class="btn" id="doSignup">অ্যাকাউন্ট খুলুন</button>`);
+  const btn = $("doSignup");
+  btn.onclick = () => {
+    if (!$("agree").checked) return toast("আগে টিক দিন", true);
+    btn.disabled = true;
+    auth.createUserWithEmailAndPassword(...c).catch(e => { btn.disabled = false; fail(e); });
+  };
+};
+$("showPass").onchange = () => ["mPass", "pass"].forEach(i => $(i).type = $("showPass").checked ? "text" : "password");
 
 const WHATSAPP = "8801928608301";
 /* ফোনে সরাসরি WhatsApp অ্যাপ, কম্পিউটারে ওয়েব */
@@ -667,6 +676,22 @@ auth.onAuthStateChanged(async u => {
   }, fail));
   unsubs.push(entryCol().onSnapshot(s => { entries = []; s.forEach(d => entries.push(norm(d.id, d.data()))); render(); }, fail));
 });
+/* ---------- ফোনের ব্যাক বাটন ---------- */
+(() => {
+  let depth = history.state?.nh || 0, draining = false;
+  const arm = () => { if (draining) return; while (depth < 3) history.pushState({ nh: ++depth }, ""); };
+  document.addEventListener("click", arm, true);
+  addEventListener("popstate", e => {
+    depth = e.state?.nh || 0;
+    if (draining) { draining = false; return; }
+    const card = document.getElementById("apkBar"), home = document.querySelector('nav button[data-tab="home"]');
+    if (card && !card.hidden) return document.getElementById("apkClose").click();
+    if (!$("modal").hidden) return close();
+    if (!$("app").hidden && !home.classList.contains("on")) return home.click();
+    if (depth) { draining = true; history.go(-depth); }
+    toast("বের হতে আবার ব্যাক চাপুন");
+  });
+})();
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 <!-- APK ডাউনলোড কার্ড -->
