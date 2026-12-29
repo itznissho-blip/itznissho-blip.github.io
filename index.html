@@ -362,13 +362,13 @@ function notify(rem) {
 }
 
 /* ---------- পপ-আপ ---------- */
-function open(html) { $("box").innerHTML = html + `<button class="btn alt" data-close>বন্ধ করুন</button>`; $("modal").hidden = false; }
+function openBox(html) { $("box").innerHTML = html + `<button class="btn alt" data-close>বন্ধ করুন</button>`; $("modal").hidden = false; }
 const close = () => $("modal").hidden = true;
 
 function entryForm(type, old, preset) {
   const e = old || {type, date: today(), person: preset || ""};
   const group = [["lent", "got_back"], ["borrowed", "paid_back"], ["shop", "shop_paid"], ["saving", "unsave"]].find(g => g.includes(e.type));
-  open(`<h3>${old ? "হিসাব সম্পাদনা" : "নতুন হিসাব"}</h3>
+  openBox(`<h3>${old ? "হিসাব সম্পাদনা" : "নতুন হিসাব"}</h3>
   <label>ধরন<select id="eType">${(old ? [e.type] : group || Object.keys(TYPES)).map(k => `<option value="${k}" ${k === e.type ? "selected" : ""}>${TYPES[k]}</option>`).join("")}</select></label>
   <label>টাকা<input id="eAmt" type="number" inputmode="decimal" min="1" value="${e.amount || ""}"></label>
   <label id="lPerson"><span id="personLabel">ব্যক্তির নাম</span><input id="ePerson" list="names" value="${esc(e.person)}"></label>
@@ -404,14 +404,14 @@ function entryForm(type, old, preset) {
 }
 function peopleList(mode) {
   const list = people(entries).filter(p => mode === "recv" ? p.recv > 0 : mode === "pay" ? p.pay > 0 : true);
-  open(`<h3>${mode === "recv" ? "কার কাছে পাবেন" : mode === "pay" ? "কাকে দেবেন" : "ব্যক্তির হিসাব"}</h3><input id="pSearch" type="search" placeholder="🔍 নাম খুঁজুন"><div id="pRows">${personRows(list)}</div>`);
+  openBox(`<h3>${mode === "recv" ? "কার কাছে পাবেন" : mode === "pay" ? "কাকে দেবেন" : "ব্যক্তির হিসাব"}</h3><input id="pSearch" type="search" placeholder="🔍 নাম খুঁজুন"><div id="pRows">${personRows(list)}</div>`);
   $("pSearch").oninput = () => $("pRows").innerHTML = personRows(list.filter(p => p.key.includes(keyOf($("pSearch").value))));
 }
 function personView(key) {
   const p = people(entries).find(x => x.key === key); if (!p) return;
   const sum = t => p.list.filter(e => e.type === t).reduce((s, e) => s + e.amount, 0);
   const msg = `আসসালামু আলাইকুম ${p.name}, সুবিধা হলে ${fmt(p.recv)} টাকা ফেরত দিলে উপকার হয়। ধন্যবাদ।`;
-  open(`<h3>${esc(p.name)}</h3><p>মোট ধার দিলাম: <b>${fmt(sum("lent"))}</b><br>ফেরত পেলাম: <b>${fmt(sum("got_back"))}</b><br>মোট ধার নিলাম: <b>${fmt(sum("borrowed"))}</b><br>ফেরত দিলাম: <b>${fmt(sum("paid_back"))}</b></p>
+  openBox(`<h3>${esc(p.name)}</h3><p>মোট ধার দিলাম: <b>${fmt(sum("lent"))}</b><br>ফেরত পেলাম: <b>${fmt(sum("got_back"))}</b><br>মোট ধার নিলাম: <b>${fmt(sum("borrowed"))}</b><br>ফেরত দিলাম: <b>${fmt(sum("paid_back"))}</b></p>
   <p>বাকি পাবেন: <b class="pos">${fmt(p.recv)}</b> • বাকি দেবেন: <b class="neg">${fmt(p.pay)}</b></p>
   <div class="row"><button class="btn alt" data-quick="lent" data-name="${esc(p.name)}">আরও দিলাম</button><button class="btn alt" data-quick="borrowed" data-name="${esc(p.name)}">আরও নিলাম</button></div>
   ${p.recv > 0 ? `<button class="btn" data-quick="got_back" data-name="${esc(p.name)}">ফেরত পেলাম</button><a class="btn alt" target="_blank" rel="noopener" href="${waLink(msg)}">WhatsApp এ মনে করিয়ে দিন</a>` : ""}
@@ -429,7 +429,7 @@ async function shrink(file) {
 }
 function profileForm(first) {
   const f = (id, label, val, type = "text") => `<label>${label}<input id="${id}" type="${type}" value="${esc(val ?? "")}"></label>`;
-  open(`<h3>${first ? "প্রোফাইল তৈরি করুন" : "প্রোফাইল"}</h3>
+  openBox(`<h3>${first ? "প্রোফাইল তৈরি করুন" : "প্রোফাইল"}</h3>
   <label>প্রোফাইল ছবি<input id="pPhoto" type="file" accept="image/*"></label>
   <img id="pPrev" alt="" style="width:90px;height:90px;border-radius:50%;margin-top:8px" hidden>
   <button class="btn alt" id="pNoPhoto">ছবি সরান</button>
@@ -509,7 +509,7 @@ $("calcUse").onclick = () => {
   entryForm("expense"); $("eAmt").value = Math.round(r * 100) / 100;
 };
 $("mReset").onclick = () => {
-  open(`<h3 class="neg">⚠️ সব হিসাব মুছে ফেলবেন?</h3><p>মোট ${entries.length} টি হিসাব ও সঞ্চয়ের লক্ষ্য মুছে যাবে। প্রোফাইল থাকবে। মুছলে আর ফেরত আসবে না।</p>
+  openBox(`<h3 class="neg">⚠️ সব হিসাব মুছে ফেলবেন?</h3><p>মোট ${entries.length} টি হিসাব ও সঞ্চয়ের লক্ষ্য মুছে যাবে। প্রোফাইল থাকবে। মুছলে আর ফেরত আসবে না।</p>
   <button class="btn alt" id="rBackup">⬇️ আগে ব্যাকআপ নিন</button><label>নিশ্চিত করতে DELETE লিখুন<input id="rText" autocomplete="off"></label><button class="btn danger" id="rGo">সব মুছুন</button>`);
   $("rBackup").onclick = () => $("mBackup").click();
   $("rGo").onclick = () => {
@@ -523,7 +523,7 @@ $("search").oninput = $("filter").onchange = $("fMonth").onchange = () => render
 $("rMonth").value = today().slice(0, 7); $("rMonth").onchange = renderReport;
 $("eye").onclick = () => { hidden = !hidden; render(); };
 $("profilePill").onclick = $("mProfile").onclick = () => profileForm();
-$("bell").onclick = () => { const r = reminders(); open(`<h3>🔔 নোটিফিকেশন</h3>` + (r.length ? r.map(x => `<div class="item">${esc(x.text)}</div>`).join("") : `<p class="muted">নতুন কিছু নেই।</p>`)); };
+$("bell").onclick = () => { const r = reminders(); openBox(`<h3>🔔 নোটিফিকেশন</h3>` + (r.length ? r.map(x => `<div class="item">${esc(x.text)}</div>`).join("") : `<p class="muted">নতুন কিছু নেই।</p>`)); };
 const setTheme = t => { document.documentElement.dataset.theme = t; store.set("nh_theme", t); };
 setTheme(store.get("nh_theme") || "dark");
 $("mTheme").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
@@ -534,7 +534,7 @@ $("share").onclick = () => {
 };
 $("mSaving").onclick = () => {
   const s = totals(entries).saving, g = profile.goal || 0;
-  open(`<h3>🏦 সঞ্চয়</h3><p>জমা: <b>${fmt(s)}</b>${g ? " / " + fmt(g) + " (" + Math.round(s / g * 100) + "%)" : ""}</p><div class="bar"><i style="width:${g ? Math.min(100, s / g * 100) : 0}%"></i></div>
+  openBox(`<h3>🏦 সঞ্চয়</h3><p>জমা: <b>${fmt(s)}</b>${g ? " / " + fmt(g) + " (" + Math.round(s / g * 100) + "%)" : ""}</p><div class="bar"><i style="width:${g ? Math.min(100, s / g * 100) : 0}%"></i></div>
   <label>লক্ষ্য<input id="goal" type="number" value="${g || ""}"></label><button class="btn" id="goalSave">লক্ষ্য সেভ</button><button class="btn alt" data-add="saving">সঞ্চয় যোগ</button><button class="btn alt" data-add="unsave">সঞ্চয় থেকে তুলুন</button>`);
   $("goalSave").onclick = () => { userDoc().set({goal: Number($("goal").value) || 0}, {merge: true}).catch(fail); close(); toast("সেভ হয়েছে"); };
 };
@@ -587,7 +587,7 @@ $("file").onchange = async () => {
   } catch { toast("ফাইলটি পড়া যায়নি", true); }
   $("file").value = "";
 };
-$("mHelp").onclick = () => open(`<h3>❓ সাহায্য</h3><p><b>পাওনা:</b> অন্যের কাছে আপনার টাকা।<br><b>দেনা:</b> আপনি যা ফেরত দেবেন।<br><b>হাতে আছে:</b> আয়, খরচ ও ধারের পরে বাকি টাকা।<br><b>সঞ্চয়:</b> হাতের টাকার যে অংশ আলাদা রেখেছেন।</p><p>কোনো হিসাব বদলাতে সেটির উপর চাপ দিন। ফোনে অ্যাপের মতো রাখতে ব্রাউজার মেনু থেকে "Add to Home screen" দিন।</p>`);
+$("mHelp").onclick = () => openBox(`<h3>❓ সাহায্য</h3><p><b>পাওনা:</b> অন্যের কাছে আপনার টাকা।<br><b>দেনা:</b> আপনি যা ফেরত দেবেন।<br><b>হাতে আছে:</b> আয়, খরচ ও ধারের পরে বাকি টাকা।<br><b>সঞ্চয়:</b> হাতের টাকার যে অংশ আলাদা রেখেছেন।</p><p>কোনো হিসাব বদলাতে সেটির উপর চাপ দিন। ফোনে অ্যাপের মতো রাখতে ব্রাউজার মেনু থেকে "Add to Home screen" দিন।</p>`);
 
 /* ---------- লগইন ---------- */
 const needMail = () => { const e = $("email").value.trim(), p = $("pass").value; if (!e || p.length < 6) { toast("ইমেইল ও ৬ অক্ষরের পাসওয়ার্ড দিন", true); return null; } return [e, p]; };
@@ -616,7 +616,7 @@ const WHATSAPP = "8801928608301";
 const waLink = (text, phone) => (/Android|iPhone|iPad/i.test(navigator.userAgent) ? "whatsapp://send?" : "https://api.whatsapp.com/send?") + (phone ? "phone=" + phone + "&" : "") + "text=" + encodeURIComponent(text);
 const feedbackLink = () => waLink("NISSHO Hishabghor অ্যাপ নিয়ে আমার মতামত: ", WHATSAPP);
 document.addEventListener("click", ev => { if (ev.target.closest("[data-feedback]")) location.href = feedbackLink(); });
-const privacy = () => open(`<h3>🔐 প্রাইভেসি পলিসি</h3>
+const privacy = () => openBox(`<h3>🔐 প্রাইভেসি পলিসি</h3>
 <p><b>কী তথ্য রাখা হয়</b><br>নাম, ইমেইল বা মোবাইল নম্বর, প্রোফাইলে আপনার দেওয়া তথ্য ও ছবি, আর আপনার হিসাব (যার মধ্যে অন্যদের নামও থাকতে পারে)।</p>
 <p><b>কোথায় থাকে</b><br>Google এর Firebase সার্ভারে। থিম, PIN লক ও অফলাইন কপি আপনার ফোনে থাকে।</p>
 <p><b>কে দেখতে পারে</b><br>আপনি নিজে। অন্য কোনো ব্যবহারকারী দেখতে পারে না। তবে অ্যাপের মালিক (NISSHO) Firebase Console থেকে সংরক্ষিত তথ্য দেখতে পারেন। পাসওয়ার্ড দেখা যায় না।</p>
@@ -627,7 +627,7 @@ $("privacy1").onclick = $("mPrivacy").onclick = privacy;
 
 $("mDelete").onclick = () => {
   const usesPass = user.providerData?.some(p => p.providerId === "password");
-  open(`<h3 class="neg">❌ অ্যাকাউন্ট ডিলিট</h3><p>আপনার প্রোফাইল, সব হিসাব ও অ্যাকাউন্ট স্থায়ীভাবে মুছে যাবে। আর ফেরত আসবে না।</p>
+  openBox(`<h3 class="neg">❌ অ্যাকাউন্ট ডিলিট</h3><p>আপনার প্রোফাইল, সব হিসাব ও অ্যাকাউন্ট স্থায়ীভাবে মুছে যাবে। আর ফেরত আসবে না।</p>
   <button class="btn alt" id="dBackup">⬇️ আগে ব্যাকআপ নিন</button>
   ${usesPass ? `<label>আপনার পাসওয়ার্ড<input id="dPass" type="password"></label>` : ""}
   <label>নিশ্চিত করতে DELETE লিখুন<input id="dText" autocomplete="off"></label><button class="btn danger" id="dGo">অ্যাকাউন্ট মুছুন</button>`);
