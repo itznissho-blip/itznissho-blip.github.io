@@ -111,7 +111,7 @@ nav{background:var(--nav)}nav button{color:var(--text)}nav button .ic{display:bl
 .top .ibtn{width:32px;flex-shrink:0}
 .apps a{color:#fff}
 .quick .q5{background:linear-gradient(160deg,#4B2A7A,#2C1850);color:#fff}[data-theme=light] .quick .q5{background:#EBDFFB;color:#0B1F4D}
-.quick .q4{grid-column:1/-1;width:calc(50% - 4px);justify-self:center}
+.quick .q6{background:linear-gradient(160deg,#0F6B6B,#093F47);color:#fff}[data-theme=light] .quick .q6{background:#D5F1EF;color:#0B1F4D}.quick .q6 i{font-style:normal;font-size:32px;line-height:40px}
 .check{display:flex;gap:8px;align-items:flex-start;color:var(--text);font-size:13px}.check input{width:20px;height:20px;margin:0;flex-shrink:0}
 .warn{border:1px solid var(--gold);border-radius:12px;padding:10px;margin-top:10px}.bk{background:#D6246C}.ng{background:#E4581E}
 #apkBar[hidden],#apkHelp[hidden]{display:none!important}
@@ -170,7 +170,7 @@ nav{background:var(--nav)}nav button{color:var(--text)}nav button .ic{display:bl
     <div class="card"><h3><svg class="ic " aria-hidden="true"><use href="#i-bolt"/></svg>দ্রুত হিসাব যোগ করুন</h3>
       <div class="quick">
         <button class="q1" data-add="lent"><svg class="ic " aria-hidden="true"><use href="#i-up"/></svg>টাকা ধার দিলাম</button><button class="q2" data-add="borrowed"><svg class="ic " aria-hidden="true"><use href="#i-down"/></svg>টাকা ধার নিলাম</button>
-        <button class="q3" data-add="salary"><svg class="ic " aria-hidden="true"><use href="#i-wallet"/></svg>বেতন যোগ</button><button class="q5" data-add="shop"><svg class="ic" aria-hidden="true"><use href="#i-shop"/></svg>দোকান বাকী</button><button class="q4" data-add="expense"><svg class="ic " aria-hidden="true"><use href="#i-receipt"/></svg>খরচ যোগ</button>
+        <button class="q3" data-add="salary"><svg class="ic " aria-hidden="true"><use href="#i-wallet"/></svg>বেতন যোগ</button><button class="q5" data-add="shop"><svg class="ic" aria-hidden="true"><use href="#i-shop"/></svg>দোকান বাকী</button><button class="q4" data-add="expense"><svg class="ic " aria-hidden="true"><use href="#i-receipt"/></svg>খরচ যোগ</button><button class="q6" id="noteBtn"><i>📝</i><span id="noteLabel">নোট</span></button>
       </div>
     </div>
     <div class="card"><h3><svg class="ic " aria-hidden="true"><use href="#i-grid"/></svg>অন্যান্য বিভাগ</h3>
@@ -335,6 +335,7 @@ function render() {
   $("homeFound").hidden = !hq;
   if (hq) $("homeFound").innerHTML = (hit.some(e => e.person) ? "<h3>ব্যক্তি (মোট)</h3>" + personRows(people(entries).filter(p => hit.some(e => e.person && keyOf(e.person) === p.key))) : "") + "<h3>লেনদেন</h3>" + txHtml(hit);
   const rem = reminders();
+  $("noteLabel").textContent = notes().length ? `নোট (${notes().length})` : "নোট";
   $("bellCount").textContent = rem.length; $("bellCount").hidden = !rem.length;
   const name = profile.name || user.displayName || (user.email || "").split("@")[0] || "ব্যবহারকারী";
   $("uName").textContent = name; $("uSub").textContent = phoneOf() || user.email || user.phoneNumber || ""; $("avatar").innerHTML = /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(profile.photo || "") ? `<img src="${profile.photo}" alt="">` : `<svg class="ic"><use href="#i-user"/></svg>`;
@@ -360,8 +361,8 @@ function notify(rem) {
 function openBox(html) { $("box").innerHTML = html + `<button class="btn alt" data-close>বন্ধ করুন</button>`; $("modal").hidden = false; }
 const close = () => $("modal").hidden = true;
 
-function entryForm(type, old, preset) {
-  const e = old || {type, date: today(), person: preset || ""};
+function entryForm(type, old, preset, memo) {
+  const e = old || {type, date: today(), person: preset || "", amount: memo?.amount, note: memo?.text};
   const group = [["lent", "got_back"], ["borrowed", "paid_back"], ["shop", "shop_paid"], ["saving", "unsave"]].find(g => g.includes(e.type));
   openBox(`<h3>${old ? "হিসাব সম্পাদনা" : "নতুন হিসাব"}</h3>
   <label>ধরন<select id="eType">${(old ? [e.type] : group || Object.keys(TYPES)).map(k => `<option value="${k}" ${k === e.type ? "selected" : ""}>${TYPES[k]}</option>`).join("")}</select></label>
@@ -389,6 +390,7 @@ function entryForm(type, old, preset) {
     if (negative(next) && !negative(entries)) return toast(k === "unsave" ? "সঞ্চয়ে যত আছে তার চেয়ে বেশি তোলা যাবে না" : "যত বাকি আছে তার চেয়ে বেশি দেওয়া যাবে না", true);
     /* অফলাইনেও কাজ করে, তাই সার্ভারের জন্য অপেক্ষা করা হয় না */
     (old ? entryCol().doc(e.id).set(data) : entryCol().add(data)).catch(fail);
+    if (memo) saveNotes(notes().filter(n => n.id !== memo.id));
     close(); toast("সেভ হয়েছে");
   };
   if (old) $("del").onclick = () => {
@@ -554,6 +556,7 @@ async function lock() {
   return p !== null && await hash(p) === saved;
 }
 $("mBackup").onclick = () => {
+  if (!confirm("ব্যাকআপ ফাইল ডাউনলোড করবেন?")) return;
   const rows = [...entries].sort((a, b) => a.date.localeCompare(b.date) || (a.createdAt || 0) - (b.createdAt || 0)).map((e, i) =>
     `<tr><td>${i + 1}</td><td>${esc(e.person || (e.note !== TYPES[e.type] && e.note) || e.category || "-")}</td><td>${esc(TYPES[e.type] || e.type)}</td><td class="n">${esc(fmt(e.amount))}</td><td>${esc(e.date.split("-").reverse().join("/"))}</td></tr>`).join("");
   const t = totals(entries), mobile = profile.mobile || phoneOf();
@@ -583,6 +586,32 @@ $("file").onchange = async () => {
   $("file").value = "";
 };
 $("mHelp").onclick = () => openBox(`<h3>❓ সাহায্য</h3><p><b>পাওনা:</b> অন্যের কাছে আপনার টাকা।<br><b>দেনা:</b> আপনি যা ফেরত দেবেন।<br><b>হাতে আছে:</b> আয়, খরচ ও ধারের পরে বাকি টাকা।<br><b>সঞ্চয়:</b> হাতের টাকার যে অংশ আলাদা রেখেছেন।</p><p>কোনো হিসাব বদলাতে সেটির উপর চাপ দিন। ফোনে অ্যাপের মতো রাখতে ব্রাউজার মেনু থেকে "Add to Home screen" দিন।</p>`);
+
+/* ---------- নোট ---------- */
+function notes() { return Array.isArray(profile.notes) ? profile.notes : []; }
+function saveNotes(list) { profile.notes = list; userDoc().set({notes: list}, {merge: true}).catch(fail); render(); }
+const noteInfo = n => [n.name, n.amount ? fmt(n.amount) : ""].filter(Boolean).join(" • ");
+function noteList() {
+  openBox(`<h3>📝 নোট</h3>
+  <label>কী করতে হবে<input id="nText" maxlength="120" placeholder="যেমন: রহিমকে টাকা দিতে হবে"></label>
+  <label>নাম (ইচ্ছা হলে)<input id="nName" maxlength="40"></label>
+  <label>টাকা (ইচ্ছা হলে)<input id="nAmt" type="number" inputmode="decimal" min="1"></label>
+  <button class="btn" id="nSave">নোট রাখুন</button>
+  ${notes().map(n => `<div class="row" style="align-items:stretch"><button class="item" style="flex:1" data-note="${esc(n.id)}"><span><b>${esc(n.text)}</b><span class="muted">${esc(noteInfo(n))}</span></span></button><button class="btn alt" style="flex:0 0 52px" data-ndel="${esc(n.id)}" aria-label="নোট মুছুন">🗑️</button></div>`).join("") || `<p class="muted">এখনো কোনো নোট নেই।</p>`}`);
+  $("nSave").onclick = () => {
+    const text = $("nText").value.trim(); if (!text) return toast("নোটে কিছু লিখুন", true);
+    saveNotes([{id: "n" + Date.now(), text, name: $("nName").value.trim(), amount: Number($("nAmt").value) > 0 ? Number($("nAmt").value) : 0}, ...notes()]);
+    noteList(); toast("নোট রাখা হয়েছে");
+  };
+  $("box").querySelectorAll("[data-ndel]").forEach(b => b.onclick = () => { if (!confirm("নোটটি মুছবেন?")) return; saveNotes(notes().filter(n => n.id !== b.dataset.ndel)); noteList(); });
+  $("box").querySelectorAll("[data-note]").forEach(b => b.onclick = ev => { ev.stopPropagation(); noteTypes(b.dataset.note); });
+}
+function noteTypes(id) {
+  const n = notes().find(x => x.id === id); if (!n) return;
+  openBox(`<h3>${esc(n.text)}</h3><p class="muted">${esc(noteInfo(n))}</p><p>কোন হিসাবে যোগ করবেন?</p>` + Object.keys(TYPES).map(k => `<button class="btn alt" data-nt="${k}">${TYPES[k]}</button>`).join(""));
+  $("box").querySelectorAll("[data-nt]").forEach(b => b.onclick = ev => { ev.stopPropagation(); entryForm(b.dataset.nt, null, n.name, n); });
+}
+$("noteBtn").onclick = noteList;
 
 /* ---------- লগইন ---------- */
 const needMail = () => { const e = $("email").value.trim(), p = $("pass").value; if (!e || p.length < 6) { toast("ইমেইল ও ৬ অক্ষরের পাসওয়ার্ড দিন", true); return null; } return [e, p]; };
